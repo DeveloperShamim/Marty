@@ -18,7 +18,7 @@
     <div class="pgrid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
       @foreach($flashProducts->take(10) as $product)
         {{-- Phones show the first 4; 9th & 10th show only on Wide (1,440px) 5-column layout --}}
-        <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra' : ($loop->index >= 4 ? 'max-sm:hidden' : '') }} grid min-w-0">
+        <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra max-sm:hidden' : ($loop->index >= 4 ? 'max-sm:hidden' : '') }} grid min-w-0">
           @include('storefront.partials.product-card', ['product' => $product, 'flashCard' => true])
         </div>
       @endforeach
@@ -31,7 +31,7 @@
     <div class="pgrid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
       @foreach($ourPicks->take(10) as $product)
         {{-- Phones show the first 4; 9th & 10th show only on Wide (1,440px) 5-column layout --}}
-        <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra' : ($loop->index >= 4 ? 'max-sm:hidden' : '') }} grid min-w-0">
+        <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra max-sm:hidden' : ($loop->index >= 4 ? 'max-sm:hidden' : '') }} grid min-w-0">
           @include('storefront.partials.product-card', ['product' => $product])
         </div>
       @endforeach

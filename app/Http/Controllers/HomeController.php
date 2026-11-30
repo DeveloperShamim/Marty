@@ -55,18 +55,6 @@ class HomeController extends Controller
             ->orderBy('position')
             ->orderBy('id');
 
-        $bestSellersQuery = Product::query()->tap($withImages)->where('is_best_seller', true)->latest();
-        if ((clone $bestSellersQuery)->count() === 0) {
-            $bestSellersQuery = Product::query()->tap($withImages)->latest();
-        }
-        $bestSellers = $bestSellersQuery->take(12)->get();
-
-        $newArrivalsQuery = Product::query()->tap($withImages)->where('is_new_arrival', true)->latest();
-        if ((clone $newArrivalsQuery)->count() === 0) {
-            $newArrivalsQuery = Product::query()->tap($withImages)->latest();
-        }
-        $newArrivals = $newArrivalsQuery->take(12)->get();
-
         $flashProducts = Product::query()->tap($withImages)
             ->where('is_flash_sale', true)
             ->orderBy('flash_sale_position')
@@ -79,17 +67,39 @@ class HomeController extends Controller
         $ourPicks = $flashActive ? collect() : Product::query()->tap($withImages)
             ->where('is_featured', true)->latest()->take(10)->get();
         $topSection = $flashActive ? $flashProducts : $ourPicks;
-
-        // The two tabs below don't repeat what the top section (or the tab before) already shows,
-        // unless that would leave a tab with fewer than 4 products.
-        $withoutRepeats = function ($list, $shownIds) {
-            $fresh = $list->reject(fn ($p) => $shownIds->contains($p->id))->values();
-
-            return $fresh->count() >= self::HOME_ROW_MIN ? $fresh : $list;
-        };
         $topIds = $topSection->take(10)->pluck('id');
-        $bestSellers = $withoutRepeats($bestSellers, $topIds);
-        $newArrivals = $withoutRepeats($newArrivals, $topIds->merge($bestSellers->take(10)->pluck('id')));
+
+        // Curated Collection: Best sellers & New arrivals tabs.
+        // Fetch 10 products for each tab, prioritizing products not already shown in Top Selling
+        // or the preceding tab, while guaranteeing 10 products per tab if available in catalog.
+        $fetchTabProducts = function ($filterField, $excludeIds) use ($withImages) {
+            $query = Product::query()->tap($withImages)->where($filterField, true);
+            if ((clone $query)->count() === 0) {
+                $query = Product::query()->tap($withImages);
+            }
+
+            // Prefer fresh products not already shown above
+            $products = (clone $query)
+                ->whereNotIn('id', $excludeIds)
+                ->latest()
+                ->take(10)
+                ->get();
+
+            // If fewer than 10 fresh products, top up with other matching products so the grid is full
+            if ($products->count() < 10) {
+                $topUp = (clone $query)
+                    ->whereNotIn('id', $products->pluck('id'))
+                    ->latest()
+                    ->take(10 - $products->count())
+                    ->get();
+                $products = $products->concat($topUp);
+            }
+
+            return $products->values();
+        };
+
+        $bestSellers = $fetchTabProducts('is_best_seller', $topIds);
+        $newArrivals = $fetchTabProducts('is_new_arrival', $topIds->merge($bestSellers->take(10)->pluck('id')));
 
         $homeReviews = ProductReview::approved()
             ->with('product')
