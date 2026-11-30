@@ -16,9 +16,9 @@
     <x-home-heading :title="setting('home_hot_deal_title', 'Special Flash Discounts')" />
 
     <div class="pgrid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
-      @foreach($flashProducts->take(8) as $product)
-        {{-- Phones show the first 4; View all deals has the rest --}}
-        <div class="{{ $loop->index >= 4 ? 'max-sm:hidden' : '' }} grid min-w-0">
+      @foreach($flashProducts->take(10) as $product)
+        {{-- Phones show the first 4; 9th & 10th show only on Wide (1,440px) 5-column layout --}}
+        <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra' : ($loop->index >= 4 ? 'max-sm:hidden' : '') }} grid min-w-0">
           @include('storefront.partials.product-card', ['product' => $product, 'flashCard' => true])
         </div>
       @endforeach
@@ -29,9 +29,9 @@
   <section class="mt-10 sm:mt-14" data-reveal data-our-picks>
     <x-home-heading :title="setting('home_picks_title', 'Top Selling Products')" />
     <div class="pgrid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
-      @foreach($ourPicks as $product)
-        {{-- Phones show the first 4 --}}
-        <div class="{{ $loop->index >= 4 ? 'max-sm:hidden' : '' }} grid min-w-0">
+      @foreach($ourPicks->take(10) as $product)
+        {{-- Phones show the first 4; 9th & 10th show only on Wide (1,440px) 5-column layout --}}
+        <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra' : ($loop->index >= 4 ? 'max-sm:hidden' : '') }} grid min-w-0">
           @include('storefront.partials.product-card', ['product' => $product])
         </div>
       @endforeach

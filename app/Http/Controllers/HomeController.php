@@ -77,7 +77,7 @@ class HomeController extends Controller
         // "Ends at" in the future); otherwise "Top Selling Products", the products ticked Featured in Admin → Products.
         $flashActive = $flashProducts->isNotEmpty() && flash_sale_running();
         $ourPicks = $flashActive ? collect() : Product::query()->tap($withImages)
-            ->where('is_featured', true)->latest()->take(8)->get();
+            ->where('is_featured', true)->latest()->take(10)->get();
         $topSection = $flashActive ? $flashProducts : $ourPicks;
 
         // The two tabs below don't repeat what the top section (or the tab before) already shows,
@@ -87,9 +87,9 @@ class HomeController extends Controller
 
             return $fresh->count() >= self::HOME_ROW_MIN ? $fresh : $list;
         };
-        $topIds = $topSection->take(8)->pluck('id');
+        $topIds = $topSection->take(10)->pluck('id');
         $bestSellers = $withoutRepeats($bestSellers, $topIds);
-        $newArrivals = $withoutRepeats($newArrivals, $topIds->merge($bestSellers->take(8)->pluck('id')));
+        $newArrivals = $withoutRepeats($newArrivals, $topIds->merge($bestSellers->take(10)->pluck('id')));
 
         $homeReviews = ProductReview::approved()
             ->with('product')
@@ -100,7 +100,7 @@ class HomeController extends Controller
         // Featured categories get one sliding row each. A product already shown in Flash deals / Top Selling Products or
         // Best sellers is skipped, so the page doesn't repeat itself; a small catalogue tops a row
         // back up to 4 rather than leave it half empty.
-        $shown = $topSection->take(8)->pluck('id')->merge($bestSellers->take(8)->pluck('id'));
+        $shown = $topSection->take(10)->pluck('id')->merge($bestSellers->take(10)->pluck('id'));
         $featuredHomeCategories = Category::where('is_active', true)
             ->where('is_featured', true)
             ->orderBy('position')
@@ -119,7 +119,7 @@ class HomeController extends Controller
             ->filter(fn (Category $cat) => $cat->products->isNotEmpty())
             ->values();
 
-        $justForYou = $this->justForYou($withImages, $shown->merge($newArrivals->take(8)->pluck('id')));
+        $justForYou = $this->justForYou($withImages, $shown->merge($newArrivals->take(10)->pluck('id')));
 
         return view('storefront.home', [
             'heroBanners'            => $banners('hero')->get(),
