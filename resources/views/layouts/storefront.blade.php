@@ -36,9 +36,11 @@
     h1, h2, h3, .font-display { font-family: var(--font-display); }
     /* Page width "Wide" (Admin → Store Settings → Theme): wider containers and 5 products per row
        on large screens only. Standard prints no store-wide class, so none of this applies. */
+    .pgrid-item-extra { display: none !important; }
     @media (min-width: 1280px) {
       body.store-wide .max-w-7xl { max-width: 1440px; }
       body.store-wide .pgrid:not(.shop-grid) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      body.store-wide .pgrid-item-extra { display: grid !important; }
       body.store-wide .prow-item { width: calc((100% - 4rem) / 5); }
       /* The homepage banner would grow to about 520px with the wider page; hold it at 430px, the height it
          has on Standard, so the categories and first products stay on the first screen. Slides are cropped

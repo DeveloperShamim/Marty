@@ -21,8 +21,9 @@
     {{-- Pane 1: Best Sellers --}}
     <div id="homePane-best-sellers" class="home-tab-pane">
       <div class="pgrid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        @foreach($bestSellers->take(8) as $product)
-          <div class="{{ $loop->index >= 6 ? 'max-sm:hidden' : '' }} grid min-w-0">
+        @foreach($bestSellers->take(10) as $product)
+          {{-- Phones show the first 6; 9th & 10th show only on Wide (1,440px) 5-column layout --}}
+          <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra' : ($loop->index >= 6 ? 'max-sm:hidden' : '') }} grid min-w-0">
             @include('storefront.partials.product-card', ['product' => $product])
           </div>
         @endforeach
@@ -33,8 +34,9 @@
     {{-- Pane 2: New Arrivals --}}
     <div id="homePane-new-arrivals" class="home-tab-pane hidden">
       <div class="pgrid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        @foreach($newArrivals->take(8) as $product)
-          <div class="{{ $loop->index >= 6 ? 'max-sm:hidden' : '' }} grid min-w-0">
+        @foreach($newArrivals->take(10) as $product)
+          {{-- Phones show the first 6; 9th & 10th show only on Wide (1,440px) 5-column layout --}}
+          <div class="{{ $loop->index >= 8 ? 'pgrid-item-extra' : ($loop->index >= 6 ? 'max-sm:hidden' : '') }} grid min-w-0">
             @include('storefront.partials.product-card', ['product' => $product])
           </div>
         @endforeach
