@@ -38,12 +38,12 @@ class StoreBuilderTest extends TestCase
             ->assertSee('Homepage sections')->assertSee('Customer reviews');
 
         // Coupons first, categories hidden
-        $order = ['trust', 'coupons', 'curated', 'deals', 'brands', 'category_rows', 'reviews', 'just_for_you', 'categories'];
+        $order = ['trust', 'coupons', 'curated', 'deals', 'brands', 'combos', 'category_rows', 'reviews', 'just_for_you', 'testimonials', 'categories'];
         $on = array_values(array_diff($order, ['categories']));
         $this->actingAs($admin)->put(route('admin.home-sections.update'), ['order' => $order, 'on' => $on])->assertRedirect();
         Setting::forgetCache();
 
-        $this->assertSame(['coupons', 'curated', 'deals', 'brands', 'category_rows', 'reviews', 'just_for_you'], HomeSections::ordered());
+        $this->assertSame(['coupons', 'curated', 'deals', 'brands', 'combos', 'category_rows', 'reviews', 'just_for_you', 'testimonials'], HomeSections::ordered());
         $this->assertFalse(HomeSections::isOn('categories'));
 
         $html = $this->get('/')->assertOk()->getContent();

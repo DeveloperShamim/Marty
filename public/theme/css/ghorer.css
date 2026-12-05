@@ -315,3 +315,68 @@ body.gb-store .gb-card .gb-btn-outline { transition: background-color .4s, color
 body.gb-store .gb-card .gb-btn-outline:hover { background: var(--brand-primary, #F48721); color: #fff; border-color: transparent; }
 body.gb-store .gb-card .gb-btn-solid { transition: background-color .3s, border-color .3s; }
 body.gb-store .gb-card .gb-btn-solid:hover { background: var(--brand-dark, #041F1E) !important; border-color: var(--brand-dark, #041F1E) !important; }
+
+/* ---------- Card − 1 + stepper: takes Add To Cart's place once the product is in the cart ---------- */
+.gb-actions [hidden] { display: none !important; }
+.gb-stepper { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 4px; height: 34px; }
+.gb-stepper button { display: flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--brand-primary); color: #fff; cursor: pointer; touch-action: manipulation; transition: background-color .2s; }
+.gb-stepper button:hover { background: var(--brand-hover); }
+.gb-stepper button:active { transform: scale(.96); }
+.gb-stepper button svg { width: 16px; height: 16px; }
+.gb-stepper [data-step-qty] { display: flex; align-items: center; justify-content: center; border: 1px solid #E3E3E3; border-radius: 4px; background: #fff; font-size: 14px; font-weight: 600; color: #222; font-variant-numeric: tabular-nums; }
+.gb-stepper[data-busy] { opacity: .6; pointer-events: none; }
+@media (max-width: 639px) { .gb-stepper { height: 36px; } .gb-stepper button, .gb-stepper [data-step-qty] { border-radius: 6px; } }
+@media (min-width: 640px) { .gb-actions-one .gb-stepper { height: 40px; } }
+@media (min-width: 768px) { .gb-card-wide .gb-stepper { height: 40px; } .gb-card-wide .gb-stepper button, .gb-card-wide .gb-stepper [data-step-qty] { border-radius: 3px; } }
+
+/* ---------- Exclusive Combo Deals (homepage row, /combos, combo product page) ---------- */
+.gb-combo-section { background: var(--brand-soft-bg, #FFF4EA); border-radius: 10px; padding: 14px 12px 16px; }
+@media (min-width: 640px) { .gb-combo-section { padding: 20px 20px 22px; } }
+.gb-combo-heading { border-bottom-color: rgba(0,0,0,.08); }
+.gb-combo-card { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #EEE7DD; transition: box-shadow .2s; }
+.gb-combo-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.gb-combo-media { position: relative; display: block; aspect-ratio: 1; background: #fafafa; overflow: hidden; }
+.gb-combo-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.gb-combo-card:hover .gb-combo-media img { transform: scale(1.05); }
+.gb-combo-save { position: absolute; top: 8px; left: 8px; z-index: 2; background: #22B573; color: #fff; font-size: 11px; font-weight: 600; line-height: 1; padding: 5px 7px; border-radius: 3px; }
+.gb-combo-label { position: absolute; top: 8px; right: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; background: var(--brand-primary); color: #fff; font-size: 11px; font-weight: 600; line-height: 1; padding: 5px 7px; border-radius: 3px; }
+.gb-combo-label svg { width: 12px; height: 12px; }
+.gb-combo-body { display: flex; flex-direction: column; flex: 1; padding: 10px 10px 12px; }
+.gb-combo-name { font-size: 14px; font-weight: 500; color: #222; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; }
+.gb-combo-name:hover { color: var(--brand-primary); }
+.gb-combo-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 6px 0 10px; }
+.gb-combo-price .gb-price-now { font-size: 16px; font-weight: 700; color: var(--brand-primary); }
+.gb-combo-price .gb-price-was { font-size: 13px; color: #8a8a8a; }
+.gb-combo-btn { margin-top: auto; display: flex; align-items: center; justify-content: center; height: 36px; border-radius: 4px; background: var(--brand-primary); color: #fff; font-size: 13px; font-weight: 600; transition: background-color .2s; }
+.gb-combo-btn:hover { background: var(--brand-hover); }
+.gb-combo-items { border: 1px solid #ECE7DF; border-radius: 8px; overflow: hidden; background: #fff; margin: 6px 0 4px; }
+.gb-combo-items h2 { font-size: 15px; font-weight: 600; color: #222; padding: 10px 12px; background: #FAF7F2; border-bottom: 1px solid #ECE7DF; }
+.gb-combo-items h2 span { font-weight: 400; color: #777; font-size: 13px; }
+.gb-combo-items table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.gb-combo-items th { text-align: left; font-size: 12px; font-weight: 600; color: #666; padding: 8px 12px; border-bottom: 1px solid #F0ECE5; }
+.gb-combo-items td { padding: 8px 12px; border-bottom: 1px solid #F4F1EC; vertical-align: middle; color: #333; }
+.gb-combo-items tr:last-child td { border-bottom: 0; }
+.gb-combo-items th:first-child, .gb-combo-items td:first-child { width: 44px; text-align: center; }
+.gb-combo-items th:last-child, .gb-combo-items td:last-child { width: 56px; text-align: center; font-weight: 600; }
+.gb-combo-item { display: flex; align-items: center; gap: 10px; }
+.gb-combo-item img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: #f5f5f5; flex-shrink: 0; }
+.gb-combo-item:hover span { color: var(--brand-primary); text-decoration: underline; }
+
+/* ---------- What customers say (homepage quotes) ---------- */
+.gb-quote { display: flex; flex-direction: column; gap: 12px; margin: 0; background: #fff; border: 1px solid #EEE7DD; border-radius: 10px; padding: 18px 18px 16px; }
+.gb-quote blockquote { margin: 0; font-size: 14px; line-height: 1.65; color: #444; flex: 1; position: relative; padding-top: 18px; }
+.gb-quote blockquote::before { content: "\201C"; position: absolute; top: -10px; left: -2px; font-size: 44px; line-height: 1; color: var(--brand-primary); font-family: Georgia, serif; opacity: .8; }
+.gb-quote-stars { display: flex; gap: 2px; }
+.gb-quote-stars svg { width: 15px; height: 15px; fill: #E5E0D8; }
+.gb-quote-stars svg.on { fill: #F5A623; }
+.gb-quote figcaption { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid #F2EEE8; }
+.gb-quote-avatar { width: 42px; height: 42px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--brand-soft-bg, #FFF4EA); color: var(--brand-primary); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.gb-quote figcaption strong { display: block; font-size: 15px; font-weight: 600; color: #222; }
+.gb-quote figcaption small { display: block; font-size: 12px; color: #888; margin-top: 1px; }
+.gb-quote { width: 85%; }
+@media (min-width: 640px) { .gb-quote { width: calc((100% - 1rem) / 2); } }
+@media (min-width: 1024px) { .gb-quote { width: calc((100% - 2rem) / 3); } }
+@media (max-width: 639px) {
+  .gb-combo-label { top: auto; right: auto; bottom: 8px; left: 8px; }
+  .gb-combo-section .gb-heading-row h2 { font-size: 18px; }
+}

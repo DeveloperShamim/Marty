@@ -24,7 +24,30 @@ class HomeSectionController extends Controller
                 'fixed' => in_array($row['key'], HomeSections::FIXED, true),
             ]),
             'titles' => collect(self::TITLE_KEYS)->mapWithKeys(fn ($key) => [$key => (string) setting($key, '')])->all(),
+            'testimonials' => HomeSections::testimonials(),
         ]);
+    }
+
+    /** The customer quotes in the "What customers say" section. */
+    public function updateTestimonials(Request $request)
+    {
+        $data = $request->validate([
+            'testimonials'          => ['nullable', 'array', 'max:20'],
+            'testimonials.*.quote'  => ['nullable', 'string', 'max:600'],
+            'testimonials.*.name'   => ['nullable', 'string', 'max:80'],
+            'testimonials.*.role'   => ['nullable', 'string', 'max:80'],
+            'testimonials.*.rating' => ['nullable', 'integer', 'min:1', 'max:5'],
+        ]);
+        $rows = collect($data['testimonials'] ?? [])
+            ->map(fn ($r) => ['quote' => trim((string) ($r['quote'] ?? '')), 'name' => trim((string) ($r['name'] ?? '')), 'role' => trim((string) ($r['role'] ?? '')), 'rating' => (int) ($r['rating'] ?? 5) ?: 5])
+            ->filter(fn ($r) => $r['quote'] !== '' && $r['name'] !== '')
+            ->values();
+
+        Setting::put('home_testimonials', $rows->toJson(JSON_UNESCAPED_UNICODE));
+        Setting::forgetCache();
+        ActivityLogger::log('Homepage Testimonials Updated', 'Changed the customer quotes on the homepage.');
+
+        return back()->with('status', 'Customer quotes saved.');
     }
 
     public function update(Request $request)

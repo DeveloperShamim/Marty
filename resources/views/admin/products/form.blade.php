@@ -665,6 +665,69 @@
           </dl>
         @endif
       </section>
+
+      {{-- Combo pack: this product is a pack of other products, sold at one price (Exclusive Combo Deals on the homepage) --}}
+      @php
+        $comboRows = old('combo_items', $product->exists ? $product->comboItems->map(fn ($i) => ['product_id' => $i->product_id, 'quantity' => $i->quantity])->all() : []);
+        if (empty($comboRows)) { $comboRows = [['product_id' => '', 'quantity' => 1]]; }
+      @endphp
+      <section class="panel bg-white p-4 sm:p-5" data-combo-box>
+        <input type="hidden" name="combo_form" value="1" />
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <span>
+            <span class="block text-[15px] font-semibold text-gray-900">Combo pack</span>
+            <span class="block text-xs text-stone-500">Sell several products together at one price. Shown in Exclusive Combo Deals and on /combos.</span>
+          </span>
+          <span class="relative inline-flex shrink-0">
+            <input type="checkbox" name="is_combo" value="1" class="peer sr-only" data-combo-toggle @checked(old('is_combo', $product->is_combo)) />
+            <span class="w-10 h-6 rounded-full bg-stone-300 transition-colors peer-checked:bg-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600/40"></span>
+            <span class="absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4"></span>
+          </span>
+        </label>
+        <div class="mt-3 space-y-2 {{ old('is_combo', $product->is_combo) ? '' : 'hidden' }}" data-combo-items>
+          <p class="text-xs font-medium text-stone-600">Items in this combo</p>
+          <div class="space-y-2" data-combo-rows>
+            @foreach($comboRows as $i => $row)
+              <div class="flex items-center gap-2" data-combo-row>
+                <select name="combo_items[{{ $i }}][product_id]" class="min-w-0 flex-1 h-10 px-2 text-sm rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-brand-600" aria-label="Product">
+                  <option value="">Choose a product</option>
+                  @foreach($comboChoices as $choice)
+                    <option value="{{ $choice->id }}" @selected((string) ($row['product_id'] ?? '') === (string) $choice->id)>{{ $choice->name }}</option>
+                  @endforeach
+                </select>
+                <input type="number" name="combo_items[{{ $i }}][quantity]" value="{{ $row['quantity'] ?? 1 }}" min="1" max="99" class="w-16 h-10 px-2 text-sm text-center rounded-xl border border-stone-200 focus:outline-none focus:border-brand-600" aria-label="Quantity" />
+                <button type="button" data-combo-remove class="w-9 h-10 shrink-0 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" aria-label="Remove this item">&times;</button>
+              </div>
+            @endforeach
+          </div>
+          <button type="button" data-combo-add class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer">+ Add another product</button>
+          <p class="text-[11px] text-stone-500">Set the combo price above (sale price) and the regular price as the total of the items, so shoppers see what they save.</p>
+        </div>
+        <script>
+          (function () {
+            const box = document.currentScript.closest('[data-combo-box]');
+            const rows = box.querySelector('[data-combo-rows]');
+            box.querySelector('[data-combo-toggle]').addEventListener('change', (e) => box.querySelector('[data-combo-items]').classList.toggle('hidden', !e.target.checked));
+            box.querySelector('[data-combo-add]').addEventListener('click', () => {
+              const first = rows.querySelector('[data-combo-row]');
+              const row = first.cloneNode(true);
+              const n = Date.now();
+              row.querySelectorAll('select, input').forEach((el) => {
+                el.name = el.name.replace(/combo_items\[[^\]]+\]/, 'combo_items[' + n + ']');
+                el.value = el.tagName === 'SELECT' ? '' : '1';
+              });
+              rows.appendChild(row);
+            });
+            rows.addEventListener('click', (e) => {
+              const b = e.target.closest('[data-combo-remove]');
+              if (!b) return;
+              const row = b.closest('[data-combo-row]');
+              if (rows.querySelectorAll('[data-combo-row]').length > 1) row.remove();
+              else row.querySelectorAll('select, input').forEach((el) => (el.value = el.tagName === 'SELECT' ? '' : '1'));
+            });
+          })();
+        </script>
+      </section>
     </div>
   </div>
 

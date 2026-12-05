@@ -22,8 +22,32 @@ class Product extends Model
         'is_best_seller'  => 'boolean',
         'is_flash_sale'   => 'boolean',
         'free_delivery'   => 'boolean',
+        'is_combo'        => 'boolean',
         'specifications'  => 'array',
     ];
+
+    /** Products inside this combo pack (only for products marked as a combo). */
+    public function comboItems(): HasMany
+    {
+        return $this->hasMany(ComboItem::class, 'combo_id')->orderBy('position')->orderBy('id');
+    }
+
+    /** "Save 12.1%" on combo cards: one decimal, like the combo deals on ghorerbazar.com. */
+    public function comboSavePercent(): ?float
+    {
+        $regular = (float) $this->regular_price;
+        $price = (float) $this->price;
+        if ($regular <= 0 || $price >= $regular) {
+            return null;
+        }
+
+        return round(($regular - $price) / $regular * 100, 1);
+    }
+
+    public function scopeCombos(Builder $q): Builder
+    {
+        return $q->where('is_combo', true);
+    }
 
     public function category(): BelongsTo
     {
