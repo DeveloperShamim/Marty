@@ -303,6 +303,32 @@
     });
   }
 
+  // Just For You "Load more": next products under the grid, without leaving the page
+  document.addEventListener("click", async (e) => {
+    const more = e.target.closest("[data-jfy-more]");
+    if (!more) return;
+    const grid = document.querySelector("[data-jfy-grid]");
+    if (!grid || !more.dataset.url) return;
+    e.preventDefault();
+    if (more.dataset.busy) return;
+    more.dataset.busy = "1";
+    const label = more.textContent;
+    more.textContent = "Loading…";
+    try {
+      const url = more.dataset.url + "&limit=10&exclude=" + encodeURIComponent(grid.dataset.ids || "");
+      const res = await fetch(url, { headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" } });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      grid.insertAdjacentHTML("beforeend", data.html || "");
+      grid.dataset.ids = [grid.dataset.ids, ...(data.ids || [])].filter(Boolean).join(",");
+      if (!data.has_more) more.parentElement.remove();
+    } catch (err) {
+      toast("Could not load more products. Please try again.");
+    } finally {
+      delete more.dataset.busy;
+      if (more.isConnected) more.textContent = label;
+    }
+  });
   // Card − 1 + stepper: shown in place of Add To Cart once that product is in the cart, back to Add To Cart at 0
   function syncCardSteppers(lines) {
     $$("[data-card-stepper]").forEach((st) => {

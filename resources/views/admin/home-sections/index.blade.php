@@ -99,11 +99,62 @@
       <button type="submit" class="h-10 px-5 rounded-full text-[13px] font-semibold text-white" style="background: var(--brand-dark);">Save titles</button>
     </div>
   </form>
+
+  {{-- Customer quotes for the "What customers say" section --}}
+  @php $tRows = old('testimonials', $testimonials ?: [['quote' => '', 'name' => '', 'role' => '', 'rating' => 5]]); @endphp
+  <form method="POST" action="{{ route('admin.home-sections.testimonials') }}" class="panel p-4 sm:p-5 flex flex-col gap-4" id="hsTestimonials">
+    @csrf @method('PUT')
+    <div>
+      <h2 class="text-[15px] font-semibold text-gray-900">What customers say</h2>
+      <p class="text-xs text-gray-500 mt-0.5">Quotes from real customers, shown as sliding cards near the bottom of the homepage. A quote needs a name; leave a row empty to remove it.</p>
+    </div>
+    <div class="flex flex-col gap-3" data-t-rows>
+      @foreach($tRows as $i => $t)
+        <fieldset class="flex flex-col gap-2 border border-gray-100 rounded-xl p-3" data-t-row>
+          <textarea name="testimonials[{{ $i }}][quote]" rows="2" maxlength="600" class="inp text-[13px]" placeholder="What the customer said" aria-label="Quote">{{ $t['quote'] ?? '' }}</textarea>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-center">
+          <input name="testimonials[{{ $i }}][name]" maxlength="80" class="inp text-[13px]" value="{{ $t['name'] ?? '' }}" placeholder="Name" aria-label="Name">
+          <input name="testimonials[{{ $i }}][role]" maxlength="80" class="inp text-[13px]" value="{{ $t['role'] ?? '' }}" placeholder="Job, e.g. Teacher" aria-label="Job">
+          <select name="testimonials[{{ $i }}][rating]" class="inp text-[13px]" aria-label="Stars">
+            @for($s = 5; $s >= 1; $s--)<option value="{{ $s }}" @selected((int) ($t['rating'] ?? 5) === $s)>{{ $s }} ★</option>@endfor
+          </select>
+          <button type="button" class="h-10 px-3 rounded-full text-[13px] text-gray-500 hover:text-rose-600" data-t-remove aria-label="Remove this quote">&times; Remove</button>
+          </div>
+        </fieldset>
+      @endforeach
+    </div>
+    <div class="flex items-center justify-between gap-3">
+      <button type="button" class="text-[13px] font-semibold text-brand-700 hover:underline" data-t-add>+ Add a quote</button>
+      <button type="submit" class="h-10 px-5 rounded-full text-[13px] font-semibold text-white" style="background: var(--brand-dark);">Save quotes</button>
+    </div>
+  </form>
 </div>
 @endsection
 
 @push('scripts')
 <script src="{{ asset('theme/vendor/sortable/Sortable.min.js') }}"></script>
+<script>
+(function () {
+  const box = document.getElementById('hsTestimonials');
+  if (!box) return;
+  const rows = box.querySelector('[data-t-rows]');
+  const clear = (row) => row.querySelectorAll('input, textarea').forEach((el) => (el.value = ''));
+  box.querySelector('[data-t-add]').addEventListener('click', () => {
+    const row = rows.querySelector('[data-t-row]').cloneNode(true);
+    const n = Date.now();
+    row.querySelectorAll('[name]').forEach((el) => (el.name = el.name.replace(/testimonials\[[^\]]+\]/, 'testimonials[' + n + ']')));
+    clear(row);
+    row.querySelector('select').value = '5';
+    rows.appendChild(row);
+    row.querySelector('textarea').focus();
+  });
+  rows.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-t-remove]')) return;
+    const row = e.target.closest('[data-t-row]');
+    if (rows.querySelectorAll('[data-t-row]').length > 1) row.remove(); else clear(row);
+  });
+})();
+</script>
 <script>
 (function () {
   const list = document.getElementById('hsList');

@@ -39,6 +39,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/load-more-products', [HomeController::class, 'loadMore'])->name('home.load-more');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
+Route::get('/combos', [ShopController::class, 'combos'])->name('combos');
 Route::get('/category/{category}', [ShopController::class, 'index'])->name('shop.category');
 Route::get('/brand/{brand:slug}', [ShopController::class, 'brandPage'])->name('shop.brand');
 Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
@@ -299,6 +300,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('home-sections', [\App\Http\Controllers\Admin\HomeSectionController::class, 'index'])->middleware('area:home-sections')->name('home-sections.index');
         Route::put('home-sections', [\App\Http\Controllers\Admin\HomeSectionController::class, 'update'])->middleware('area:home-sections')->name('home-sections.update');
         Route::put('home-sections/titles', [\App\Http\Controllers\Admin\HomeSectionController::class, 'updateTitles'])->middleware('area:home-sections')->name('home-sections.titles');
+        Route::put('home-sections/testimonials', [\App\Http\Controllers\Admin\HomeSectionController::class, 'updateTestimonials'])->middleware('area:home-sections')->name('home-sections.testimonials');
 
         // Launch mode: small-catalogue homepage (Batch collection, comparison, trust row)
         Route::get('launch-mode', [\App\Http\Controllers\Admin\LaunchModeController::class, 'index'])->middleware('area:launch-mode')->name('launch-mode.index');

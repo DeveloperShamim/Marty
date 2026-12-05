@@ -19,11 +19,30 @@ class HomeSections
         'deals'         => ['Flash deals / Top selling', 'Flash sale with countdown while one runs, otherwise top-selling products'],
         'curated'       => ['Best sellers & New arrivals', 'Two tabs of products'],
         'brands'        => ['Brands', 'Brand logos (shows when you have more than one brand)'],
+        'combos'        => ['Combo deals', 'Exclusive Combo Deals: products marked “Combo pack” in Products'],
         'category_rows' => ['Category rows', 'One row of products for each category marked “Featured on home”'],
         'reviews'       => ['Customer reviews', 'Approved product reviews'],
-        'just_for_you'  => ['Just for you', 'More products picked for each visitor'],
+        'just_for_you'  => ['Just for you', 'More products picked for each visitor, with Load more'],
+        'testimonials'  => ['What customers say', 'Customer quotes with name and job, written under Homepage → Sections'],
         'coupons'       => ['Coupons', 'Active coupon codes customers can copy'],
     ];
+
+    /**
+     * Customer quotes for the "What customers say" section (setting home_testimonials, JSON list).
+     *
+     * @return list<array{quote: string, name: string, role: string, rating: int}>
+     */
+    public static function testimonials(): array
+    {
+        $rows = json_decode((string) setting('home_testimonials', ''), true);
+
+        return array_values(array_filter(array_map(fn ($r) => is_array($r) ? [
+            'quote'  => trim((string) ($r['quote'] ?? '')),
+            'name'   => trim((string) ($r['name'] ?? '')),
+            'role'   => trim((string) ($r['role'] ?? '')),
+            'rating' => max(1, min(5, (int) ($r['rating'] ?? 5))),
+        ] : null, is_array($rows) ? $rows : []), fn ($r) => $r && $r['quote'] !== '' && $r['name'] !== ''));
+    }
 
     /** Sections that keep their place at the top; they can be hidden but not reordered. */
     public const FIXED = ['trust'];
@@ -48,6 +67,7 @@ class HomeSections
             }
         }
 
+        $previous = null;
         foreach (array_keys(self::SECTIONS) as $key) {
             if (! isset($list[$key])) {
                 // Before this page existed, brands and reviews had their own on/off switches
@@ -56,8 +76,14 @@ class HomeSections
                     'reviews' => setting('show_home_reviews', '1') !== '0',
                     default => true,
                 };
-                $list[$key] = ['key' => $key, 'on' => $on];
+                $row = [$key => ['key' => $key, 'on' => $on]];
+                // A section added in an update goes in right after the one it follows by default, not at the end
+                $at = $previous === null ? 0 : array_search($previous, array_keys($list), true);
+                $list = $at === false
+                    ? $list + $row
+                    : array_slice($list, 0, $previous === null ? 0 : $at + 1, true) + $row + array_slice($list, $previous === null ? 0 : $at + 1, null, true);
             }
+            $previous = $key;
         }
 
         // Fixed sections first, in their own order

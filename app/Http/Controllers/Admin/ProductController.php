@@ -428,6 +428,7 @@ class ProductController extends Controller
                 ->sortBy(fn ($c) => mb_strtolower($c->parent ? $c->parent->name.' › '.$c->name : $c->name))->values(),
             'brands'         => Brand::where('is_active', true)->orderBy('name')->get(),
             'attributeTypes' => \App\Models\ProductAttributeType::with('values')->where('is_active', true)->orderBy('position')->orderBy('name')->get(),
+            'comboChoices'   => $this->comboChoices($product ?? null),
         ]);
     }
 
@@ -435,7 +436,7 @@ class ProductController extends Controller
     {
         $this->validateVideos($request);
         $data = $this->validateData($request);
-        unset($data['spec_labels'], $data['spec_values']);
+        unset($data['spec_labels'], $data['spec_values'], $data['combo_items']);
         if (!empty($data['brand_id'])) {
             $data['brand'] = Brand::find($data['brand_id'])?->name;
         }
@@ -447,6 +448,7 @@ class ProductController extends Controller
         $data['specifications'] = $this->normalizeSpecifications($request);
 
         $product = Product::create($data);
+        $this->syncComboItems($product, $request);
         $this->syncVariants($product, $request);
         $this->storeImages($product, $request);
         $this->storeVideos($product, $request);
@@ -465,6 +467,7 @@ class ProductController extends Controller
                 ->sortBy(fn ($c) => mb_strtolower($c->parent ? $c->parent->name.' › '.$c->name : $c->name))->values(),
             'brands'         => Brand::where('is_active', true)->orderBy('name')->get(),
             'attributeTypes' => \App\Models\ProductAttributeType::with('values')->where('is_active', true)->orderBy('position')->orderBy('name')->get(),
+            'comboChoices'   => $this->comboChoices($product ?? null),
         ]);
     }
 
@@ -473,7 +476,7 @@ class ProductController extends Controller
         $this->validateVideos($request);
         $data = $this->validateData($request, $product);
         $oldDescriptionHtml = $product->description . ' ' . $product->short_description;
-        unset($data['spec_labels'], $data['spec_values']);
+        unset($data['spec_labels'], $data['spec_values'], $data['combo_items']);
         if (!empty($data['brand_id'])) {
             $data['brand'] = Brand::find($data['brand_id'])?->name;
         } else if ($request->has('brand_id')) {
@@ -484,6 +487,7 @@ class ProductController extends Controller
         $data['specifications'] = $this->normalizeSpecifications($request);
 
         $product->update($data);
+        $this->syncComboItems($product, $request);
         $this->syncVariants($product, $request);
         $this->storeImages($product, $request);
         $this->storeVideos($product, $request);
@@ -608,7 +612,44 @@ class ProductController extends Controller
             'spec_labels.*'    => ['nullable', 'string', 'max:120'],
             'spec_values'      => ['nullable', 'array'],
             'spec_values.*'    => ['nullable', 'string', 'max:255'],
+            'combo_items'              => ['nullable', 'array', 'max:20'],
+            'combo_items.*.product_id' => ['nullable', 'integer', 'exists:products,id'],
+            'combo_items.*.quantity'   => ['nullable', 'integer', 'min:1', 'max:99'],
         ]);
+    }
+
+    /** Products that can go inside a combo pack: every product that is not a combo itself. */
+    private function comboChoices(?Product $product): \Illuminate\Support\Collection
+    {
+        return Product::query()->where('is_combo', false)
+            ->when($product?->id, fn ($q) => $q->where('id', '!=', $product->id))
+            ->orderBy('name')->get(['id', 'name']);
+    }
+
+    /** Save the products inside a combo pack; a product that is not a combo keeps none. */
+    private function syncComboItems(Product $product, Request $request): void
+    {
+        if (! $request->has('combo_form')) {
+            return; // older forms without the Combo pack box leave the list alone
+        }
+        $product->comboItems()->delete();
+        if (! $product->is_combo) {
+            return;
+        }
+        $pos = 0;
+        $seen = [];
+        foreach ((array) $request->input('combo_items', []) as $row) {
+            $id = (int) ($row['product_id'] ?? 0);
+            if ($id <= 0 || $id === $product->id || isset($seen[$id])) {
+                continue;
+            }
+            $seen[$id] = true;
+            $product->comboItems()->create([
+                'product_id' => $id,
+                'quantity'   => max(1, min(99, (int) ($row['quantity'] ?? 1))),
+                'position'   => $pos++,
+            ]);
+        }
     }
 
     private function normalizeSpecifications(Request $request): array
@@ -639,6 +680,7 @@ class ProductController extends Controller
         $data['is_new_arrival'] = $request->boolean('is_new_arrival');
         $data['is_best_seller'] = $request->boolean('is_best_seller');
         $data['is_flash_sale']  = $request->boolean('is_flash_sale');
+        $data['is_combo']       = $request->boolean('is_combo');
         // Free delivery costs money, so only staff who run the offer may change it.
         if (\App\Support\StaffAccess::allows($request->user(), 'free-delivery')) {
             $data['free_delivery'] = $request->boolean('free_delivery');

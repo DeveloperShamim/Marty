@@ -100,7 +100,10 @@
   <nav class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-stone-500 mb-3 sm:mb-6 min-w-0 whitespace-nowrap sm:flex-wrap">
     <a href="{{ route('home') }}" class="hover:text-brand-600 transition-colors">Home</a>
     <span class="text-stone-300">/</span>
-    @if($product->category)
+    @if($product->is_combo)
+      <a href="{{ route('combos') }}" class="hover:text-brand-600 transition-colors">Combo Deals</a>
+      <span class="text-stone-300">/</span>
+    @elseif($product->category)
       <a href="{{ route('shop.category', $product->category) }}" class="hover:text-brand-600 transition-colors">{{ $product->category->name }}</a>
       <span class="text-stone-300">/</span>
     @endif
@@ -312,6 +315,33 @@
         @endforeach
       @endif
 
+      @if($product->is_combo)
+        {{-- Combo pack: what is inside, as on ghorerbazar.com's combo pages --}}
+        @php $comboItems = $product->comboItems()->with('product')->get()->filter(fn ($i) => $i->product); @endphp
+        @if($comboItems->isNotEmpty())
+          <div class="gb-combo-items" data-combo-items>
+            <h2>Items in This Combo <span>({{ $comboItems->count() }} {{ \Illuminate\Support\Str::plural('product', $comboItems->count()) }})</span></h2>
+            <table>
+              <thead><tr><th scope="col">SL</th><th scope="col">Name</th><th scope="col">Qty</th></tr></thead>
+              <tbody>
+                @foreach($comboItems as $item)
+                  <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>
+                      <a href="{{ route('product.show', $item->product) }}" class="gb-combo-item">
+                        <img src="{{ $item->product->imageUrl() }}" alt="" loading="lazy" />
+                        <span>{{ $item->product->name }}</span>
+                      </a>
+                    </td>
+                    <td>{{ $item->quantity }}</td>
+                  </tr>
+                @endforeach
+              </tbody>
+            </table>
+          </div>
+        @endif
+      @endif
+
       {{-- Validation Error Alert Box --}}
       <div id="pdpErrorAlert" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold p-3 rounded-xl flex items-center gap-2 my-1">
         <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -334,7 +364,7 @@
             {{-- Add to Cart: outlined, so the solid Order Now beside it is the main action --}}
             <button type="button" id="pdAddToCart" data-product-id="{{ $product->id }}" data-title="{{ $product->name }}" class="flex-1 h-11 sm:h-12 bg-white hover:bg-brand-50 border-2 border-brand-600 disabled:border-stone-200 active:scale-[0.98] text-brand-700 font-extrabold rounded-xl transition-all flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wider cursor-pointer select-none touch-manipulation disabled:bg-stone-200 disabled:text-stone-400 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none" @disabled($isOutOfStock)>
               <svg class="w-4 h-4 shrink-0 relative z-10 pointer-events-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-              <span id="pdAddToCartText" class="relative z-10 pointer-events-auto select-none">{{ $isOutOfStock ? 'Out of Stock' : setting('default_cta_text', 'Add To Cart') }}</span>
+              <span id="pdAddToCartText" class="relative z-10 pointer-events-auto select-none">{{ $isOutOfStock ? 'Out of Stock' : ($product->is_combo ? 'Add Combo To Cart' : setting('default_cta_text', 'Add To Cart')) }}</span>
             </button>
 
             {{-- Buy Now (Solid Black with Eye-Catching Motion) --}}
@@ -1582,7 +1612,7 @@ function syncPdpVariantStockAndPrice(lastClickedVal) {
     }
   }
 
-  const pdpDefaultCta = {!! json_encode((string) setting('default_cta_text', 'Add To Cart'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!};
+  const pdpDefaultCta = {!! json_encode($product->is_combo ? 'Add Combo To Cart' : (string) setting('default_cta_text', 'Add To Cart'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!};
   if (addBtn) {
     addBtn.disabled = !isAvailable;
     if (btnText) btnText.textContent = isAvailable ? pdpDefaultCta : 'Out of Stock';
