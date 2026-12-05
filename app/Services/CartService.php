@@ -192,6 +192,24 @@ class CartService
         return $keys;
     }
 
+    /**
+     * Quantity of each product in the cart that has no options, for the − 1 + stepper on product cards.
+     *
+     * @return array<int, array{key: string, qty: int}>
+     */
+    public function simpleLineQtys(): array
+    {
+        $out = [];
+        foreach ($this->raw() as $key => $line) {
+            [$productId, $variant, $skuId] = array_pad(explode('|', (string) $key, 3), 3, '');
+            if ($variant === '' && $skuId === '' && ctype_digit($productId)) {
+                $out[(int) $productId] = ['key' => (string) $key, 'qty' => (int) ($line['qty'] ?? 1)];
+            }
+        }
+
+        return $out;
+    }
+
     /** Ids of the products in the cart, each once. */
     public function productIds(): Collection
     {
@@ -204,6 +222,7 @@ class CartService
             'count'    => $this->count(),
             'subtotal' => $this->subtotal(),
             'inCart'   => (object) $this->simpleLineKeys(),
+            'inCartQty' => (object) $this->simpleLineQtys(),
         ];
     }
 }

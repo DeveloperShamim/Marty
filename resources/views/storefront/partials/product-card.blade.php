@@ -20,6 +20,8 @@
   $hasVariants = $variantsGrouped->isNotEmpty();
   $opts = \App\Support\ProductCardOptions::for($product);
   $wide = $wide ?? false;
+  // A product without options that is already in the cart shows the − 1 + stepper in place of Add To Cart
+  $cartLine = $hasVariants ? null : (app(\App\Services\CartService::class)->simpleLineQtys()[$product->id] ?? null);
 @endphp
 
 {{-- Product card, as on ghorerbazar.com: white bordered card, picture, name, orange price with the old price struck
@@ -100,10 +102,18 @@
       @if($isOutOfStock)
         <button type="button" disabled class="gb-btn gb-btn-sold">Sold out</button>
       @else
-        <button type="button" data-add-cart class="gb-btn gb-btn-outline" @foreach($cartData as $k => $v) data-{{ $k }}="{{ $v }}" @endforeach>
+        <button type="button" data-add-cart class="gb-btn gb-btn-outline" @if($cartLine) hidden @endif @foreach($cartData as $k => $v) data-{{ $k }}="{{ $v }}" @endforeach>
           <svg class="gb-btn-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/></svg>
           <span>{{ $cta }}</span>
         </button>
+        @unless($hasVariants)
+          {{-- Shown once Add To Cart is pressed, so the buyer can add or take one away right here; 0 puts Add To Cart back --}}
+          <div class="gb-stepper" data-card-stepper data-product-id="{{ $product->id }}" data-key="{{ $cartLine['key'] ?? '' }}" data-qty="{{ $cartLine['qty'] ?? 0 }}" @unless($cartLine) hidden @endunless>
+            <button type="button" data-step="-1" aria-label="One less {{ $product->name }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <span data-step-qty aria-live="polite">{{ $cartLine['qty'] ?? 1 }}</span>
+            <button type="button" data-step="1" aria-label="One more {{ $product->name }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        @endunless
         @if($wide)
         <button type="button" class="add-to-cart gb-btn gb-btn-solid btn-view-details" data-order-now="true" @foreach($cartData as $k => $v) data-{{ $k }}="{{ $v }}" @endforeach>
           <svg class="gb-btn-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/></svg>

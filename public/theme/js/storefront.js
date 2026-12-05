@@ -270,6 +270,7 @@
     $$("[data-quick-cart]").forEach((el) => el.classList.toggle("qc-empty", count === 0));
     $$(".cart-total").forEach((el) => (el.textContent = money(subtotal)));
     if (data.cart && data.cart.inCart) syncCardCartToggles(data.cart.inCart);
+    if (data.cart && data.cart.inCartQty) syncCardSteppers(data.cart.inCartQty);
 
     const list = $("#cartItems");
     const empty = $("#cartEmpty");
@@ -301,6 +302,38 @@
       b.title = label;
     });
   }
+
+  // Card − 1 + stepper: shown in place of Add To Cart once that product is in the cart, back to Add To Cart at 0
+  function syncCardSteppers(lines) {
+    $$("[data-card-stepper]").forEach((st) => {
+      const line = lines[st.dataset.productId];
+      const add = st.parentElement && st.parentElement.querySelector("[data-add-cart]");
+      st.dataset.key = line ? line.key : "";
+      st.dataset.qty = line ? line.qty : 0;
+      const q = st.querySelector("[data-step-qty]");
+      if (q && line) q.textContent = line.qty;
+      st.hidden = !line;
+      if (add) add.hidden = !!line;
+    });
+  }
+
+  document.addEventListener("click", async (e) => {
+    const step = e.target.closest("[data-card-stepper] [data-step]");
+    if (!step) return;
+    e.preventDefault();
+    const st = step.closest("[data-card-stepper]");
+    if (!st.dataset.key || st.dataset.busy) return;
+    st.dataset.busy = "1";
+    try {
+      const qty = Math.max(0, (+st.dataset.qty || 0) + (+step.dataset.step || 0));
+      applyCart(await api("/cart/update", { key: st.dataset.key, qty }));
+      if (qty === 0) toast("Removed from cart");
+    } catch (err) {
+      toast(err.message || "Could not update your cart. Please try again.");
+    } finally {
+      delete st.dataset.busy;
+    }
+  });
 
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-cart-toggle]");
