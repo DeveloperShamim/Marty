@@ -516,6 +516,18 @@
             <p id="testMetaResult" class="text-xs text-gray-500" hidden></p>
           </div>
           <p class="text-[11px] text-gray-400">Save first, then test. The test uses the saved pixel, token and test code.</p>
+
+          {{-- Product catalog feed for carousel / catalog ads --}}
+          <div class="rounded-2xl bg-gray-50 p-3 sm:p-4 text-xs text-gray-600 space-y-2" data-facebook-feed>
+            <p class="font-medium text-gray-800">Product catalog feed (carousel &amp; catalog ads)</p>
+            <p>In Meta Commerce Manager open your catalog → <b>Data sources</b> → <b>Data feed</b> → <b>Scheduled feed</b>, paste this link and set it to update daily. Product IDs match the pixel, so Meta links views and orders to each product.</p>
+            <div class="flex items-center gap-2">
+              <input type="text" readonly value="{{ route('feed.facebook') }}" class="flex-1 min-w-0 h-8 text-[11px] font-mono px-3 bg-white border border-gray-200 rounded-full" onclick="this.select()">
+              <button type="button" class="h-8 px-3 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-xs font-medium text-gray-700 shrink-0" onclick="navigator.clipboard.writeText(this.previousElementSibling.value).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1500); })">Copy</button>
+              <a href="{{ route('feed.facebook') }}" target="_blank" rel="noopener" class="h-8 px-3 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-xs font-medium text-gray-700 shrink-0 inline-flex items-center">Open</a>
+            </div>
+            <p class="text-gray-500">Lists every published product with its price, sale price, stock, photos, brand and category.</p>
+          </div>
         </div>
       </section>
 
