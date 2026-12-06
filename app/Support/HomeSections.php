@@ -19,7 +19,6 @@ class HomeSections
         'deals'         => ['Flash deals / Top selling', 'Flash sale with countdown while one runs, otherwise top-selling products'],
         'curated'       => ['Best sellers & New arrivals', 'Two tabs of products'],
         'brands'        => ['Brands', 'Brand logos (shows when you have more than one brand)'],
-        'combos'        => ['Combo deals', 'Exclusive Combo Deals: products marked “Combo pack” in Products'],
         'category_rows' => ['Category rows', 'One row of products for each category marked “Featured on home”'],
         'reviews'       => ['Customer reviews', 'Approved product reviews'],
         'just_for_you'  => ['Just for you', 'More products picked for each visitor, with Load more'],

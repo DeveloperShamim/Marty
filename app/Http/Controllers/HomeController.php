@@ -28,8 +28,7 @@ class HomeController extends Controller
             return $this->launch();
         }
 
-        // Combo packs only show in their own section (Exclusive Combo Deals)
-        $withImages = fn ($q) => $q->published()->where('is_combo', false)->with('images', 'category', 'brand', 'variants', 'skus');
+        $withImages = fn ($q) => $q->published()->with('images', 'category', 'brand', 'variants', 'skus');
 
         // Each main category followed by its sub-categories; a main category's count includes its sub-categories.
         // Categories switched off under Admin → Categories → "Show in homepage categories" are left out.
@@ -170,7 +169,6 @@ class HomeController extends Controller
             'featuredBrands'         => $featuredBrands,
             'homeReviews'            => $homeReviews,
             'justForYou'             => $justForYou,
-            'comboDeals'             => Product::published()->combos()->with('images')->latest()->take(10)->get(),
         ]);
     }
 
@@ -221,7 +219,7 @@ class HomeController extends Controller
         if ($request->input('section') === 'just_for_you') {
             $limit = max(1, min(20, (int) $request->input('limit', 10)));
             $exclude = collect(explode(',', (string) $request->input('exclude')))->map(fn ($id) => (int) $id)->filter()->take(500);
-            $base = Product::published()->where('is_combo', false)->where('stock_quantity', '>', 0);
+            $base = Product::published()->where('stock_quantity', '>', 0);
             $products = (clone $base)->with('images', 'category', 'brand', 'variants', 'skus')
                 ->whereNotIn('id', $exclude)->inRandomOrder()->take($limit)->get();
             $html = $products->map(fn ($p) => '<div class="grid min-w-0">' . view('storefront.partials.product-card', ['product' => $p])->render() . '</div>')->implode('');
@@ -234,7 +232,7 @@ class HomeController extends Controller
         $limit = max(1, (int) $request->input('limit', 8));
         $offset = ($page - 1) * $limit;
 
-        $withImages = fn ($q) => $q->published()->where('is_combo', false)->with('images', 'category', 'variants', 'skus');
+        $withImages = fn ($q) => $q->published()->with('images', 'category', 'variants', 'skus');
 
         $query = Product::query()->tap($withImages)->where('is_featured', true)->latest();
         if ((clone $query)->count() === 0) {

@@ -45,7 +45,6 @@ class GhorerbazarSeeder extends Seeder
         $categories = $this->seedCategories($data['categories']);
         $brands = $this->seedBrands($data['brands']);
         $this->seedProducts($data['products'], $categories, $brands);
-        $this->seedCombos();
         $this->seedBanners($data['banners']);
         $this->seedHeaderMenu($categories);
         Setting::forgetCache();
@@ -104,7 +103,6 @@ class GhorerbazarSeeder extends Seeder
                 ['key' => 'categories', 'on' => true],
                 ['key' => 'deals', 'on' => true],
                 ['key' => 'brands', 'on' => true],
-                ['key' => 'combos', 'on' => true],        // Exclusive Combo Deals
                 ['key' => 'category_rows', 'on' => true],
                 ['key' => 'curated', 'on' => false],
                 ['key' => 'just_for_you', 'on' => true],  // with Load more
@@ -221,91 +219,6 @@ class GhorerbazarSeeder extends Seeder
     }
 
     /**
-     * Combo packs made from the catalogue above (names, items and prices are this demo's own). Each sells for
-     * about 10% less than its items bought one by one; its picture puts the items' drawn pictures side by side.
-     */
-    private function seedCombos(): void
-    {
-        $combos = [
-            // name, items => qty, drawn pictures (uploads/ghorerbazar/products/*.svg) for the combo's own picture
-            ['Honey & Ghee Family Pack', ['Sundarban Honey 1kg' => 1, 'Gawa Ghee 1kg' => 1], ['sundarban-honey-1kg', 'gawa-ghee-1kg']],
-            ['Cooking Oil & Ghee Combo', ['Deshi Mustard Oil 5 liter' => 1, 'Gawa Ghee 500gm' => 1], ['deshi-mustard-oil-5-litre', 'gawa-ghee-500g']],
-            ['Dates & Honey Combo', ['Ajwa Premium Fresh Dates 1kg' => 1, 'Black Seed Honey 500g' => 1], ['ajwa-dates-1kg', 'black-seed-honey-500g']],
-            ['Everyday Spice Box', ['Kala Bhuna Masala-500gm' => 1, 'Cumin (Jira) Powder 500gm' => 1, 'Turmeric (Holud) Powder 250g' => 1], ['garam-masala-200g', 'cumin-powder-200g', 'turmeric-powder-500g']],
-            ['Two Honey Taster Pack', ['Lychee Flower Honey 500g' => 1, 'Black Seed Honey 500g' => 1], ['litchi-flower-honey-1kg', 'black-seed-honey-500g']],
-            ['Healthy Nuts Combo', ['Cashew Nuts Medium Size 1kg' => 1, 'Almond 1kg' => 1], ['cashew-nuts-500g', 'almonds-500g']],
-        ];
-        $category = Category::where('slug', 'honey')->first() ?? Category::first();
-        foreach ($combos as $i => [$name, $items, $pictures]) {
-            $products = Product::whereIn('name', array_keys($items))->get()->keyBy('name');
-            if ($products->count() !== count($items) || ! $category) {
-                continue;
-            }
-            $total = $products->sum(fn ($p) => (float) $p->price * $items[$p->name]);
-            $price = round($total * 0.9 / 10) * 10;
-            $slug = Str::slug($name);
-            $combo = Product::create([
-                'category_id'       => $category->id,
-                'name'              => $name,
-                'slug'              => $slug,
-                'sku'               => 'GB-C' . strtoupper(Str::substr(md5($slug), 0, 5)),
-                'short_description' => 'Combo pack: ' . implode(', ', array_keys($items)) . '.',
-                'description'       => '<p>' . e($name) . ' brings ' . e(implode(', ', array_keys($items))) . ' together for less than buying each on its own.</p>',
-                'regular_price'     => $total,
-                'sale_price'        => $price,
-                'cost_price'        => round($price * 0.75, 2),
-                'stock_quantity'    => 25,
-                'unit'              => 'Pack',
-                'is_published'      => true,
-                'is_combo'          => true,
-                'rating'            => 4.8,
-                'reviews_count'     => 0,
-                'meta_title'        => "{$name} — Combo Deal",
-                'meta_description'  => "Order the {$name} with cash on delivery all over Bangladesh.",
-            ]);
-            $combo->forceFill(['created_at' => now()->subMinutes($i + 1)])->saveQuietly();
-            $pos = 0;
-            foreach ($items as $itemName => $qty) {
-                $combo->comboItems()->create(['product_id' => $products[$itemName]->id, 'quantity' => $qty, 'position' => $pos++]);
-            }
-            ProductImage::create([
-                'product_id' => $combo->id,
-                'path'       => $this->comboPicture($slug, $pictures),
-                'alt'        => $name,
-                'is_primary' => true,
-                'position'   => 0,
-            ]);
-        }
-    }
-
-    /** The items' drawn pictures side by side on a warm background, saved as uploads/ghorerbazar/combos/{slug}.svg. */
-    private function comboPicture(string $slug, array $itemSlugs): string
-    {
-        $path = self::IMG . "/combos/{$slug}.svg";
-        $n = max(1, count($itemSlugs));
-        $w = 800 / $n;
-        $parts = '';
-        foreach ($itemSlugs as $i => $itemSlug) {
-            $file = public_path(self::IMG . "/products/{$itemSlug}.svg");
-            $inner = is_file($file) ? (string) file_get_contents($file) : '';
-            if (! preg_match('/<svg[^>]*>(.*)<\/svg>/s', $inner, $m)) {
-                continue;
-            }
-            $body = preg_replace('/<rect width="800" height="800" fill="#fff"\/>/', '', $m[1], 1);
-            $body = str_replace(['id="', 'url(#'], ["id=\"c{$i}", "url(#c{$i}"], $body);
-            $size = min(560, $w + 140);
-            $x = $i * $w + ($w - $size) / 2;
-            $parts .= sprintf('<svg x="%.1f" y="%.1f" width="%.1f" height="%.1f" viewBox="0 0 800 800">%s</svg>', $x, 790 - $size, $size, $size, $body);
-        }
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">'
-            . '<rect width="800" height="800" fill="#FFF6EC"/><circle cx="400" cy="420" r="330" fill="#FDE7CF"/>' . $parts . '</svg>';
-        File::ensureDirectoryExists(dirname(public_path($path)));
-        File::put(public_path($path), $svg);
-
-        return $path;
-    }
-
-    /**
      * A picture from the Ghorer Bazar CDN: the local copy in public/uploads/ghorerbazar/cdn/ (downloaded now if missing),
      * or the CDN link itself when it can't be downloaded. $fallback is used when there is no CDN path at all.
      */
@@ -362,7 +275,7 @@ class GhorerbazarSeeder extends Seeder
     private function seedHeaderMenu(array $categories): void
     {
         $order = ['honey', 'oil-ghee', 'dates', 'spices', 'nuts-seeds', 'beverage', 'rice', 'flours-lentils', 'organic', 'functional-food'];
-        $items = [['type' => 'link', 'label' => 'Offer Zone', 'url' => '/shop?on_sale=1'], ['type' => 'link', 'label' => 'Combos', 'url' => '/combos']];
+        $items = [['type' => 'link', 'label' => 'Offer Zone', 'url' => '/shop?on_sale=1']];
         foreach ($order as $slug) {
             if (isset($categories[$slug])) {
                 $items[] = ['type' => 'category', 'ref' => $categories[$slug]->id] + ($slug === 'organic' ? ['label' => 'Certified'] : []);

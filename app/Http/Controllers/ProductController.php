@@ -16,8 +16,7 @@ class ProductController extends Controller
         // "You may also like": one sliding row of up to 8 from the same category
         $related = Product::published()
             ->with('images', 'category', 'brand', 'variants', 'skus')
-            // a combo suggests other combos; a product suggests products from its category
-            ->when($product->is_combo, fn ($q) => $q->where('is_combo', true), fn ($q) => $q->where('category_id', $product->category_id)->where('is_combo', false))
+            ->where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->inRandomOrder()
             ->take(8)

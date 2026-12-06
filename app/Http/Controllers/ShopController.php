@@ -9,21 +9,9 @@ use Illuminate\Http\Request;
 
 class ShopController extends Controller
 {
-    /** All combo packs (Admin → Products → Combo pack), as on ghorerbazar.com/combos. */
-    public function combos()
-    {
-        return view('storefront.combos', [
-            'combos' => Product::published()->combos()->with('images')->latest()->paginate(20),
-        ]);
-    }
-
     public function index(Request $request, ?Category $category = null)
     {
         $query = Product::published()->with('images', 'category', 'brand', 'variants', 'skus');
-        // Combo packs have their own page (/combos); search still finds them
-        if (blank($request->input('q'))) {
-            $query->where('is_combo', false);
-        }
 
         // A main category also lists the products of its sub-categories
         $categoryIds = $category?->familyIds();

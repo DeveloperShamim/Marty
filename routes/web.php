@@ -39,7 +39,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/load-more-products', [HomeController::class, 'loadMore'])->name('home.load-more');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
-Route::get('/combos', [ShopController::class, 'combos'])->name('combos');
 Route::get('/category/{category}', [ShopController::class, 'index'])->name('shop.category');
 Route::get('/brand/{brand:slug}', [ShopController::class, 'brandPage'])->name('shop.brand');
 Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
