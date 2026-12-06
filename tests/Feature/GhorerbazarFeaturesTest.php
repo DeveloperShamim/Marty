@@ -80,4 +80,17 @@ class GhorerbazarFeaturesTest extends TestCase
         $keys = array_column(\App\Support\HomeSections::all(), 'key');
         $this->assertSame(array_search('just_for_you', $keys) + 1, array_search('testimonials', $keys));
     }
+
+    public function test_top_selling_products_shows_only_four(): void
+    {
+        foreach (range(1, 7) as $i) {
+            $this->product("Picked $i", ['is_featured' => true]);
+        }
+
+        $res = $this->get(route('home'))->assertOk();
+        $this->assertCount(4, $res->viewData('ourPicks'));
+        $section = explode('data-our-picks', $res->getContent(), 2)[1];
+        $section = explode('</section>', $section, 2)[0];
+        $this->assertSame(4, substr_count($section, 'gb-card-wide'));
+    }
 }

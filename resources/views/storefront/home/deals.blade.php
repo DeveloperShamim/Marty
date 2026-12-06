@@ -30,7 +30,7 @@
     <x-home-heading :title="setting('home_picks_title', 'Top Selling Products')" centered />
     {{-- Two per row everywhere: upright cards on phones, wide cards (picture on the left) from tablets up --}}
     <div class="grid grid-cols-2 gap-3 sm:gap-4">
-      @foreach($ourPicks->take(6) as $product)
+      @foreach($ourPicks->take(\App\Http\Controllers\HomeController::TOP_SELLING) as $product)
         <div class="grid min-w-0">
           @include('storefront.partials.product-card', ['product' => $product, 'wide' => true])
         </div>

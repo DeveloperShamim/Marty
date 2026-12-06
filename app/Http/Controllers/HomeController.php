@@ -20,6 +20,8 @@ class HomeController extends Controller
     public const HOME_ROW_SIZE = 8;
     public const HOME_ROW_MIN = 4;
     public const JUST_FOR_YOU = 15;
+    /** Top Selling Products shows 4 products, two wide cards per row. */
+    public const TOP_SELLING = 4;
 
     public function index()
     {
@@ -77,7 +79,7 @@ class HomeController extends Controller
         // "Ends at" in the future); otherwise "Top Selling Products", the products ticked Featured in Admin → Products.
         $flashActive = $flashProducts->isNotEmpty() && flash_sale_running();
         $ourPicks = $flashActive ? collect() : Product::query()->tap($withImages)
-            ->where('is_featured', true)->latest()->take(8)->get();
+            ->where('is_featured', true)->latest()->take(self::TOP_SELLING)->get();
         $topSection = $flashActive ? $flashProducts : $ourPicks;
 
         // The two tabs below don't repeat what the top section (or the tab before) already shows,
