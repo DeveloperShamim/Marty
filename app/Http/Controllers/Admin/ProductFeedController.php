@@ -69,8 +69,15 @@ class ProductFeedController extends Controller
             'category_ids'  => array_values(array_map('intval', $data['category_ids'] ?? [])),
         ]);
 
-        // Keep the picked order; drop products that were unticked
+        // Ticked products are saved in list order (with their ad titles). Products of an included category that
+        // are unticked are remembered as left out; new products in those categories still join by themselves.
         $ids = array_values(array_unique(array_map('intval', $data['product_ids'] ?? [])));
+        $categoryIds = $productFeed->category_ids ?: [];
+        $excluded = $categoryIds
+            ? Product::whereIn('category_id', $categoryIds)->whereNotIn('id', $ids)->pluck('id')->map(fn ($id) => (int) $id)->values()->all()
+            : [];
+        $productFeed->update(['excluded_product_ids' => $excluded]);
+
         $productFeed->items()->whereNotIn('product_id', $ids)->delete();
         foreach ($ids as $position => $productId) {
             $productFeed->items()->updateOrCreate(['product_id' => $productId], [

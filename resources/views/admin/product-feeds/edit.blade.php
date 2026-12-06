@@ -11,7 +11,8 @@
   $switch = 'relative h-6 w-10 shrink-0 rounded-full bg-gray-200 transition-colors peer-checked:bg-gray-900 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4';
   $pickedCats = array_map('intval', (array) $feed->category_ids);
   // Picked products first, in their saved order, then the rest by name
-  $sorted = $products->sortBy(fn ($p) => isset($items[$p->id]) ? [0, $items[$p->id]->position, ''] : [1, 0, mb_strtolower($p->name)])->values();
+  $sorted = $products->sortBy(fn ($p) => isset($items[$p->id]) ? [0, $items[$p->id]->position, ''] : [$feed->includes($p, $items) ? 1 : 2, 0, mb_strtolower($p->name)])->values();
+  $pickedCount = $products->filter(fn ($p) => $feed->includes($p, $items))->count();
 @endphp
 
 @section('content')
@@ -22,18 +23,18 @@
     <section class="panel p-4 sm:p-5 space-y-3">
       <div class="flex items-center justify-between gap-3">
         <h2 class="text-[15px] font-semibold text-gray-900">Products</h2>
-        <span class="text-xs text-gray-500"><span id="feedPickedCount">{{ $items->count() }}</span> picked</span>
+        <span class="text-xs text-gray-500"><span id="feedPickedCount">{{ $pickedCount }}</span> picked</span>
       </div>
       <div class="flex flex-col sm:flex-row gap-2">
         <input type="search" id="feedSearch" class="inp flex-1" placeholder="Search products" autocomplete="off">
         <label class="inline-flex items-center gap-2 text-xs text-gray-700 shrink-0 cursor-pointer"><input type="checkbox" id="feedOnlyPicked" class="rounded"> Show picked only</label>
       </div>
-      <p class="text-[11px] text-gray-500">Tick the products for this feed. "Ad title" is optional: it replaces the product name in the ad only. Prices always come from the shop, because Meta rejects products whose price differs from the product page.</p>
+      <p class="text-[11px] text-gray-500">Tick the products for this feed. Ticking a category on the right ticks all its products here, and you can untick any of them. "Ad title" is optional: it replaces the product name in the ad only. Prices always come from the shop, because Meta rejects products whose price differs from the product page.</p>
       <ul class="divide-y divide-gray-100 max-h-[60vh] overflow-y-auto -mx-1 px-1" id="feedProducts">
         @foreach($sorted as $p)
           @php $item = $items[$p->id] ?? null; @endphp
-          <li class="py-2 flex items-center gap-3" data-feed-product data-name="{{ mb_strtolower($p->name . ' ' . ($p->sku ?? '') . ' ' . ($p->category?->name ?? '')) }}">
-            <input type="checkbox" name="product_ids[]" value="{{ $p->id }}" class="rounded shrink-0" @checked($item) onchange="feedCount()" aria-label="Include {{ $p->name }}">
+          <li class="py-2 flex items-center gap-3" data-feed-product data-category="{{ $p->category_id }}" data-name="{{ mb_strtolower($p->name . ' ' . ($p->sku ?? '') . ' ' . ($p->category?->name ?? '')) }}">
+            <input type="checkbox" name="product_ids[]" value="{{ $p->id }}" class="rounded shrink-0" @checked($feed->includes($p, $items)) onchange="feedCount()" aria-label="Include {{ $p->name }}">
             <img src="{{ $p->imageUrl() }}" alt="" class="h-10 w-10 shrink-0 rounded-lg object-cover bg-gray-100" loading="lazy">
             <div class="min-w-0 flex-1">
               <p class="text-[13px] font-medium text-gray-900 truncate">{{ $p->name }}</p>
@@ -65,10 +66,10 @@
         <p class="lbl">Also include whole categories</p>
         <div class="max-h-40 overflow-y-auto space-y-1">
           @foreach($categories as $c)
-            <label class="flex items-center gap-2 text-[13px] text-gray-700 cursor-pointer"><input type="checkbox" name="category_ids[]" value="{{ $c->id }}" class="rounded" @checked(in_array($c->id, $pickedCats, true))> {{ $c->name }}</label>
+            <label class="flex items-center gap-2 text-[13px] text-gray-700 cursor-pointer"><input type="checkbox" name="category_ids[]" value="{{ $c->id }}" class="rounded" onchange="feedCategory(this)" @checked(in_array($c->id, $pickedCats, true))> {{ $c->name }}</label>
           @endforeach
         </div>
-        <p class="text-[11px] text-gray-500 mt-1">New products in these categories join the feed by themselves.</p>
+        <p class="text-[11px] text-gray-500 mt-1">Ticks all of the category's products in the list, so you can untick some. Products you add to these categories later join the feed by themselves; the ones you untick stay out.</p>
       </div>
       <button type="submit" class="pill-btn pill-btn-dark w-full justify-center">Save feed</button>
     </section>
@@ -96,6 +97,14 @@
         row.hidden = (q !== '' && !row.dataset.name.includes(q)) || (onlyPicked.checked && !picked);
       });
     }
+    // A category ticks or unticks all of its products in the list; each can still be changed by hand
+    window.feedCategory = function (box) {
+      rows.forEach(function (row) {
+        if (row.dataset.category === box.value) row.querySelector('input[type=checkbox]').checked = box.checked;
+      });
+      feedCount();
+      filter();
+    };
     window.feedCount = function () {
       document.getElementById('feedPickedCount').textContent = rows.filter(r => r.querySelector('input[type=checkbox]').checked).length;
     };
