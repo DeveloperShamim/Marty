@@ -82,6 +82,8 @@ Route::get('/page/{slug}', [PageController::class, 'show'])->name('page');
 // SEO & Google Search Console
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
+// Product catalog feed for Meta Commerce Manager (Facebook / Instagram catalog and carousel ads)
+Route::get('/facebook-feed.xml', [\App\Http\Controllers\ProductFeedController::class, 'facebook'])->name('feed.facebook');
 Route::get('/google{code}.html', function (string $code) {
     return response("google-site-verification: google{$code}.html", 200)
         ->header('Content-Type', 'text/html; charset=UTF-8');
