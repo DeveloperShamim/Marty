@@ -122,18 +122,34 @@ class FacebookProductFeedTest extends TestCase
         // Whole category + in stock only: Black Seed Honey (sold out) stays out
         $this->actingAs($admin)->put(route('admin.product-feeds.update', $feed), [
             'name' => 'Eid offer', 'is_active' => '1', 'in_stock_only' => '1',
-            'product_ids' => [$d->id], 'category_ids' => [$honey->id],
+            'product_ids' => [$d->id, $a->id, $b->id], 'category_ids' => [$honey->id],
         ]);
         $xml = simplexml_load_string($this->get('/facebook-feed/eid-offer.xml')->getContent());
         $ids = collect(iterator_to_array($xml->channel->item, false))->map(fn ($i) => (string) $this->g($i)->id)->all();
         $this->assertSame([(string) $d->id, (string) $a->id], $ids);
 
+        // The editor ticks the whole category; unticking one keeps it out, while a new product in it joins
+        $this->actingAs($admin)->get(route('admin.product-feeds.edit', $feed))->assertOk()
+            ->assertSee('data-category="' . $honey->id . '"', false)->assertSee('feedCategory(this)', false);
+        $this->actingAs($admin)->put(route('admin.product-feeds.update', $feed), [
+            'name' => 'Eid offer', 'is_active' => '1', 'in_stock_only' => '0',
+            'product_ids' => [$d->id, $b->id], 'category_ids' => [$honey->id],
+        ]);
+        $this->assertContains($a->id, $feed->fresh()->excluded_product_ids);
+        $new = Product::create(['category_id' => $honey->id, 'name' => 'Lychee Honey', 'slug' => 'lh', 'regular_price' => 700, 'stock_quantity' => 3, 'is_published' => true]);
+        $xml = simplexml_load_string($this->get('/facebook-feed/eid-offer.xml')->getContent());
+        $ids = collect(iterator_to_array($xml->channel->item, false))->map(fn ($i) => (string) $this->g($i)->id)->all();
+        $this->assertSame([(string) $d->id, (string) $b->id, (string) $new->id], $ids);
+        $this->assertTrue($feed->fresh()->includes($new, $feed->items()->get()->keyBy('product_id')));
+        $this->assertFalse($feed->fresh()->includes($a, $feed->items()->get()->keyBy('product_id')));
+
         // The All products feed labels members, so a product set can filter on it
         $all = simplexml_load_string($this->get('/facebook-feed.xml')->getContent());
         $labels = collect(iterator_to_array($all->channel->item, false))->mapWithKeys(fn ($i) => [(string) $this->g($i)->id => (string) $this->g($i)->custom_label_0])->all();
-        $this->assertSame('Eid offer', $labels[(string) $a->id]);
+        $this->assertSame('Eid offer', $labels[(string) $d->id]);
+        $this->assertSame('Eid offer', $labels[(string) $new->id]);
         $this->assertSame('', $labels[(string) $c->id]);
-        $this->assertSame('', $labels[(string) $b->id]);
+        $this->assertSame('', $labels[(string) $a->id]);
 
         // Index lists it with its link; switching it off takes the link down
         $this->actingAs($admin)->get(route('admin.product-feeds.index'))->assertOk()->assertSee($feed->url(), false);
