@@ -9,7 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * A named product list for a Meta catalog (Marketing → Facebook feeds), served at /facebook-feed/{slug}.xml.
  * Products come from the ones picked by hand (each may carry its own ad title)
- * plus every published product of the chosen categories.
+ * plus every published product of the chosen categories, except the ones the admin unticked
+ * (new products in those categories join by themselves).
  */
 class ProductFeed extends Model
 {
@@ -19,6 +20,7 @@ class ProductFeed extends Model
         'is_active'     => 'boolean',
         'in_stock_only' => 'boolean',
         'category_ids'  => 'array',
+        'excluded_product_ids' => 'array',
     ];
 
     public function items(): HasMany
@@ -48,6 +50,23 @@ class ProductFeed extends Model
         return $slug;
     }
 
+    /** Products of an included category that the admin unticked. */
+    public function excludedIds(): array
+    {
+        return array_values(array_filter(array_map('intval', (array) $this->excluded_product_ids)));
+    }
+
+    /** Whether a product shows as ticked in the editor: picked by hand, or in an included category and not unticked. */
+    public function includes(Product $product, $items): bool
+    {
+        if (isset($items[$product->id])) {
+            return true;
+        }
+
+        return in_array((int) $product->category_id, array_map('intval', (array) $this->category_ids), true)
+            && ! in_array((int) $product->id, $this->excludedIds(), true);
+    }
+
     /**
      * The feed's products in order (picked ones first, then category ones), each with the feedItem relation
      * set to its ProductFeedItem when it was picked by hand. Hidden products are left out.
@@ -62,7 +81,8 @@ class ProductFeed extends Model
 
         $categoryIds = array_filter(array_map('intval', (array) $this->category_ids));
         $fromCategories = $categoryIds
-            ? Product::published()->with($with)->whereIn('category_id', $categoryIds)->whereNotIn('id', $items->keys())->orderBy('id')->get()
+            ? Product::published()->with($with)->whereIn('category_id', $categoryIds)
+                ->whereNotIn('id', $items->keys())->whereNotIn('id', $this->excludedIds())->orderBy('id')->get()
             : new Collection();
 
         $all = $picked->concat($fromCategories)->each(fn ($p) => $p->setRelation('feedItem', $items[$p->id] ?? null));
