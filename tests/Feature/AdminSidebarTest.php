@@ -57,7 +57,7 @@ class AdminSidebarTest extends TestCase
         $this->assertMatchesRegularExpression('/data-group="Sales".*Orders.*Courier scan.*Abandoned carts.*Point of sale.*data-group="Catalog"/s', $html);
         $this->assertMatchesRegularExpression('/data-group="Catalog".*Products.*Inventory.*Catalog setup.*Media library.*data-group="Customers"/s', $html);
         $this->assertMatchesRegularExpression('/data-group="Customers".*Customers.*Reviews.*data-group="Marketing"/s', $html);
-        $this->assertMatchesRegularExpression('/data-group="Marketing".*Offers.*Landing pages.*data-group="Online store"/s', $html);
+        $this->assertMatchesRegularExpression('/data-group="Marketing".*Offers.*Landing pages.*Facebook feeds.*data-group="Online store"/s', $html);
         $this->assertMatchesRegularExpression('/data-group="Online store".*Homepage.*Pages &amp; menu/s', $html);
         // Admin-only pages sit together in the bottom card, and the top group has no heading.
         $this->assertMatchesRegularExpression('/data-group="Settings">\s*<p[^>]*>Settings<\/p>.*Store settings.*Integrations.*Staff &amp; roles.*View store/s', $html);
@@ -72,7 +72,7 @@ class AdminSidebarTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
         $html = $this->actingAs($admin)->get(route('admin.brands.index'))->assertOk()->getContent();
 
-        $this->assertCount(19, array_diff($this->menuLabels($html), ['View store', 'Log out']));
+        $this->assertCount(20, array_diff($this->menuLabels($html), ['View store', 'Log out']));
         $this->assertMatchesRegularExpression('/data-label="Catalog setup"[^>]*aria-current="page"/', $html);
         $this->assertMatchesRegularExpression('/data-page-tabs.*Categories.*aria-current="true"[^>]*>Brands<.*Variations/s', $html);
         // Searching the menu for a tab's name still finds its entry.

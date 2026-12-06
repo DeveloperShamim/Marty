@@ -526,7 +526,7 @@
               <button type="button" class="h-8 px-3 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-xs font-medium text-gray-700 shrink-0" onclick="navigator.clipboard.writeText(this.previousElementSibling.value).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1500); })">Copy</button>
               <a href="{{ route('feed.facebook') }}" target="_blank" rel="noopener" class="h-8 px-3 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-xs font-medium text-gray-700 shrink-0 inline-flex items-center">Open</a>
             </div>
-            <p class="text-gray-500">Lists every published product with its price, sale price, stock, photos, brand and category.</p>
+            <p class="text-gray-500">Lists every published product with its price, sale price, stock, photos, brand and category. For ads that show only some products, make a feed in <a href="{{ route('admin.product-feeds.index') }}" class="underline">Marketing → Facebook feeds</a>.</p>
           </div>
         </div>
       </section>
