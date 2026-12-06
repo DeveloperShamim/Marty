@@ -91,6 +91,7 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap')
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 // Product catalog feed for Meta Commerce Manager (Facebook / Instagram catalog and carousel ads)
 Route::get('/facebook-feed.xml', [\App\Http\Controllers\ProductFeedController::class, 'facebook'])->name('feed.facebook');
+Route::get('/facebook-feed/{feed:slug}.xml', [\App\Http\Controllers\ProductFeedController::class, 'custom'])->name('feed.facebook.custom');
 Route::get('/google{code}.html', function (string $code) {
     return response("google-site-verification: google{$code}.html", 200)
         ->header('Content-Type', 'text/html; charset=UTF-8');
@@ -287,6 +288,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
             // Menu bar (the store's top menu)
             Route::get('header-menu', [\App\Http\Controllers\Admin\HeaderMenuController::class, 'index'])->middleware('area:header-menu')->name('header-menu.index');
+
+            // Facebook feeds: named product lists, each with its own Meta catalog feed link
+            Route::get('product-feeds', [\App\Http\Controllers\Admin\ProductFeedController::class, 'index'])->middleware('area:product-feeds')->name('product-feeds.index');
+            Route::post('product-feeds', [\App\Http\Controllers\Admin\ProductFeedController::class, 'store'])->middleware('area:product-feeds')->name('product-feeds.store');
+            Route::get('product-feeds/{productFeed}/edit', [\App\Http\Controllers\Admin\ProductFeedController::class, 'edit'])->middleware('area:product-feeds')->name('product-feeds.edit');
+            Route::put('product-feeds/{productFeed}', [\App\Http\Controllers\Admin\ProductFeedController::class, 'update'])->middleware('area:product-feeds')->name('product-feeds.update');
+            Route::delete('product-feeds/{productFeed}', [\App\Http\Controllers\Admin\ProductFeedController::class, 'destroy'])->middleware('area:product-feeds')->name('product-feeds.destroy');
             Route::put('header-menu', [\App\Http\Controllers\Admin\HeaderMenuController::class, 'update'])->middleware('area:header-menu')->name('header-menu.update');
 
             // Size Guide

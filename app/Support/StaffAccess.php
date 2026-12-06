@@ -41,6 +41,7 @@ class StaffAccess
         // Marketing
         'banners'         => [self::STORE],
         'coupons'         => [self::STORE],
+        'product-feeds'   => [self::STORE],
         'flash-sale'      => [self::STORE],
         'free-delivery'   => [self::STORE],
         'news-ticker'     => [self::STORE],

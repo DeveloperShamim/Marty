@@ -37,6 +37,7 @@ class AdminNav
             'header-menu' => ['Menu Bar', 'admin.header-menu.index', '<path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/><path d="m16 15 3 3 3-3"/>', 'navigation nav menubar header links dropdown'],
             'abandoned-carts' => ['Abandoned Carts', 'admin.abandoned-carts.index', '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>', 'cart recovery'],
             'analytics' => ['Profit & Analytics', 'admin.analytics.index', '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>', 'report aov revenue sales profit'],
+            'product-feeds' => ['Facebook Feeds', 'admin.product-feeds.index', '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>', 'facebook catalog feed carousel ads meta commerce manager product set dynamic ads instagram shop xml'],
             'expenses' => ['Expenses', 'admin.expenses.index', '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>', 'costs facebook ads fb spend'],
             'customers' => ['Customers', 'admin.customers.index', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', 'buyers clients'],
             'staff' => ['Staff & Roles', 'admin.staff.index', '<path d="M2 21a8 8 0 0 1 13.29-6"/><circle cx="10" cy="8" r="5"/><path d="m16 19 2 2 4-4"/>', 'team users permissions'],
@@ -66,6 +67,7 @@ class AdminNav
             'coupons',
             ['Promotions', 'flash-sale', ['flash-sale' => 'Flash sale', 'free-delivery' => 'Free delivery']],
             'abandoned-carts',
+            'product-feeds',
         ],
         'Finance'       => ['analytics', 'expenses'],
         'People'        => [
