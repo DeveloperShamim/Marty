@@ -24,9 +24,9 @@ DB::transaction(function () use ($d, $now) {
     }
     $banners = DB::table('banners')->orderBy('position')->orderBy('id')->get();
     foreach ($d['banners'] as $i => $b) {
-        $row = ['title' => $b['title'], 'image' => $b['image'], 'link_url' => $b['link'], 'placement' => $b['placement'], 'position' => $i, 'is_active' => 1, 'updated_at' => $now];
+        $row = ['title' => $b['title'], 'image' => $b['image'], 'link_url' => $b['link'], 'placement' => $b['placement'], 'position' => $i, 'is_active' => 1, 'show_on' => $b['placement'] === 'hero_side' ? 'desktop' : 'both', 'updated_at' => $now];
         if (isset($banners[$i])) DB::table('banners')->where('id', $banners[$i]->id)->update($row);
-        else DB::table('banners')->insert($row + ['show_on' => 'both', 'created_at' => $now]);
+        else DB::table('banners')->insert($row + ['created_at' => $now]);
     }
     foreach ($banners->slice(count($d['banners'])) as $extra) DB::table('banners')->where('id', $extra->id)->delete();
 

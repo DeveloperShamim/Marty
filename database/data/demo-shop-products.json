@@ -170,6 +170,12 @@
    "image": "uploads/demo-shop/banners/organic.jpg",
    "title": "Good food, grown the slow way",
    "link": "/category/organic"
+  },
+  {
+   "placement": "hero_side",
+   "image": "uploads/demo-shop/banners/side-dates.jpg",
+   "title": "Dates for every iftar",
+   "link": "/category/dates"
   }
  ],
  "products": [
