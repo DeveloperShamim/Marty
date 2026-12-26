@@ -1,6 +1,6 @@
 {{-- Phone tab bar, in the admin bar's style. Not on the product page or checkout, which have their own buy bars. --}}
 @php
-  // As on ghorerbazar.com: Home, Menu (the category menu), Cart, Search (the search box under the header), Account
+  // As on Home, Menu (the category menu), Cart, Search (the search box under the header), Account
   $tabs = [
     ['key' => 'home', 'label' => 'Home', 'href' => route('home'), 'active' => request()->routeIs('home'),
      'icon' => '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>'],
@@ -17,7 +17,7 @@
   $activeIndex = collect($tabs)->search(fn ($t) => $t['active']);
 @endphp
 <style>
-  /* Orange bar with white icons and capital labels, like ghorerbazar.com */
+  /* Orange bar with white icons and capital labels, */
   .tabbar-tab .tabbar-icon{transition:transform .3s cubic-bezier(.34,1.5,.5,1)}
   .tabbar-tab{color:rgba(255,255,255,.9)}
   .tabbar-tab.is-on{color:#fff;font-weight:600}

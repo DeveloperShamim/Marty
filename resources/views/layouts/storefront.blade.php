@@ -295,8 +295,8 @@
   </style>
 
   <link rel="stylesheet" href="{{ asset('theme/css/style.css') . '?v=' . (file_exists(public_path('theme/css/style.css')) ? filemtime(public_path('theme/css/style.css')) : '1') }}" />
-  {{-- Ghorer Bazar look: header, product cards, homepage sections --}}
-  <link rel="stylesheet" href="{{ asset('theme/css/ghorer.css') . '?v=' . (file_exists(public_path('theme/css/ghorer.css')) ? filemtime(public_path('theme/css/ghorer.css')) : '1') }}" />
+  {{-- Grocery look: header, product cards, homepage sections --}}
+  <link rel="stylesheet" href="{{ asset('theme/css/grocery.css') . '?v=' . (file_exists(public_path('theme/css/grocery.css')) ? filemtime(public_path('theme/css/grocery.css')) : '1') }}" />
   <link rel="icon" href="{{ favicon_url() }}" />
   <link rel="apple-touch-icon" href="{{ favicon_url() }}" />
 

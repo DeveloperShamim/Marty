@@ -58,14 +58,14 @@ class ProductCardOptionsTest extends TestCase
         $this->assertStringNotContainsString('View Details', $html, 'The photo and name open the product page');
     }
 
-    public function test_card_has_one_add_to_cart_button_like_ghorer_bazar(): void
+    public function test_grocery_card_has_one_add_to_cart_button(): void
     {
         $this->product('Derby', array_map(fn ($s) => [['Size' => (string) $s], null, 2], range(39, 44)));
         $html = $this->get(route('shop'))->assertOk()->getContent();
         $card = substr($html, strpos($html, '<article class="fk-card'));
         $card = substr($card, 0, strpos($card, '</article>'));
 
-        $this->assertSame(1, substr_count($card, '<button'), 'One full-width Add To Cart, as on ghorerbazar.com');
+        $this->assertSame(1, substr_count($card, '<button'), 'One full-width Add To Cart');
         $this->assertMatchesRegularExpression('/data-add-cart class="gb-btn gb-btn-outline"/', $card);
         $this->assertStringNotContainsString('>Buy now</span>', $card, 'Buy now is on the wide Top Selling cards only');
         $this->assertStringContainsString('data-has-variants="true"', $card, 'Add To Cart opens the option picker for a product with options');

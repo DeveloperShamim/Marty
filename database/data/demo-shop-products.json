@@ -1,0 +1,1133 @@
+{
+ "logo": "uploads/demo-shop/logo.png",
+ "categories": [
+  {
+   "slug": "oil-ghee",
+   "name": "Oil & Ghee",
+   "image": "uploads/demo-shop/categories/oil-ghee.png",
+   "desc": "Mustard oil, gawa ghee, coconut oil and black seed oil for daily cooking."
+  },
+  {
+   "slug": "organic",
+   "name": "Organic",
+   "image": "uploads/demo-shop/categories/organic.png",
+   "desc": "Organic oils, vinegars, coconut products and superfoods."
+  },
+  {
+   "slug": "honey",
+   "name": "Honey",
+   "image": "uploads/demo-shop/categories/honey.png",
+   "desc": "Sundarban, lychee flower, black seed and wild honey."
+  },
+  {
+   "slug": "dates",
+   "name": "Dates",
+   "image": "uploads/demo-shop/categories/dates.png",
+   "desc": "Ajwa, Safawi, Medjool and Sukkari dates."
+  },
+  {
+   "slug": "spices",
+   "name": "Spices",
+   "image": "uploads/demo-shop/categories/spices.png",
+   "desc": "Ground masalas, whole spices and spice blends."
+  },
+  {
+   "slug": "nuts-seeds",
+   "name": "Nuts & Seeds",
+   "image": "uploads/demo-shop/categories/nuts-seeds.png",
+   "desc": "Cashews, almonds, walnuts, pistachios and seeds."
+  },
+  {
+   "slug": "beverage",
+   "name": "Beverage",
+   "image": "uploads/demo-shop/categories/beverage.png",
+   "desc": "Black tea, green tea, matcha and instant coffee."
+  },
+  {
+   "slug": "rice",
+   "name": "Rice",
+   "image": "uploads/demo-shop/categories/rice.png",
+   "desc": "Red rice, aromatic chinigura, basmati, black rice and quinoa."
+  },
+  {
+   "slug": "flours-lentils",
+   "name": "Flours & Lentils",
+   "image": "uploads/demo-shop/categories/flours-lentils.png",
+   "desc": "Atta, rice flour, dal, chickpeas and lachcha semai."
+  },
+  {
+   "slug": "functional-food",
+   "name": "Functional Food",
+   "image": "uploads/demo-shop/categories/functional-food.png",
+   "desc": "Moringa, black garlic and everyday wellness foods."
+  }
+ ],
+ "home_rows": [
+  {
+   "title": "All Natural Honey",
+   "cats": [
+    "honey"
+   ],
+   "only": [
+    "Honey Nuts 800gm",
+    "Black Seed Honey 500g",
+    "Lychee Flower Honey 500g",
+    "Lychee Flower Honey 1kg",
+    "Mixed Flower Honey with Comb 500g",
+    "Organic Wild Honey 500g"
+   ]
+  },
+  {
+   "title": "Premium Dates",
+   "cats": [
+    "dates"
+   ],
+   "only": [
+    "Ajwa Dates 1kg",
+    "Ajwa Dates Large 1kg",
+    "Safawi Dates A Grade 1kg",
+    "Ajwa Dates 500g",
+    "Medjool Dates Large 1kg"
+   ]
+  },
+  {
+   "title": "Cooking Essentials",
+   "cats": [
+    "oil-ghee",
+    "spices",
+    "flours-lentils",
+    "rice"
+   ],
+   "only": [
+    "Kala Bhuna Masala 500g",
+    "Mashkalai Dal 1kg",
+    "Cumin (Jira) Powder 500g",
+    "Masoor Dal 1kg",
+    "Shahi Masala Combo"
+   ]
+  },
+  {
+   "title": "Organic Certified",
+   "cats": [
+    "organic"
+   ],
+   "only": [
+    "Organic Ashwagandha Powder 100g",
+    "Organic Extra Virgin Coconut Oil 500ml",
+    "Organic Extra Virgin Olive Oil 1 Litre",
+    "Organic Coconut Milk 400ml",
+    "Organic Coconut Vinegar 500ml"
+   ]
+  }
+ ],
+ "brands": [
+  {
+   "slug": "desh-harvest",
+   "name": "Desh Harvest",
+   "logo": "uploads/demo-shop/brands/desh-harvest.png",
+   "desc": "Everyday pantry staples, packed and checked by Desh Harvest."
+  },
+  {
+   "slug": "harvest-organics",
+   "name": "Harvest Organics",
+   "logo": "uploads/demo-shop/brands/harvest-organics.png",
+   "desc": "Organic oils, grains and teas from the Desh Harvest organic line."
+  },
+  {
+   "slug": "harvest-dates",
+   "name": "Harvest Dates",
+   "logo": "uploads/demo-shop/brands/harvest-dates.png",
+   "desc": "Hand-sorted dates from the Desh Harvest dates line."
+  },
+  {
+   "slug": "harvest-kitchen",
+   "name": "Harvest Kitchen",
+   "logo": "uploads/demo-shop/brands/harvest-kitchen.png",
+   "desc": "Spices, oil and ghee for home cooking, from the Desh Harvest kitchen line."
+  },
+  {
+   "slug": "harvest-honey",
+   "name": "Harvest Honey",
+   "logo": "uploads/demo-shop/brands/harvest-honey.png",
+   "desc": "Raw honey from the Desh Harvest honey line."
+  }
+ ],
+ "banners": [
+  {
+   "placement": "hero",
+   "image": "uploads/demo-shop/banners/honey.jpg",
+   "title": "Raw honey, straight from the hive",
+   "link": "/category/honey"
+  },
+  {
+   "placement": "hero",
+   "image": "uploads/demo-shop/banners/oil-ghee.jpg",
+   "title": "Mustard oil & ghee for everyday cooking",
+   "link": "/category/oil-ghee"
+  },
+  {
+   "placement": "hero",
+   "image": "uploads/demo-shop/banners/organic.jpg",
+   "title": "Good food, grown the slow way",
+   "link": "/category/organic"
+  },
+  {
+   "placement": "hero_side",
+   "image": "uploads/demo-shop/banners/side-iftar.jpg",
+   "title": "Dates for every iftar",
+   "link": "/category/dates"
+  }
+ ],
+ "products": [
+  {
+   "cat": "honey",
+   "price": 1700,
+   "old": null,
+   "top": false,
+   "label": "Best Selling",
+   "name": "Honey Nuts 800gm",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/honey-nuts-800gm.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 2300,
+   "old": 2500,
+   "top": true,
+   "label": "",
+   "name": "Sundarban Honey 1kg",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/sundarban-honey-1kg.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 800,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Black Seed Honey 500g",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/black-seed-honey-500g.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 700,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Lychee Flower Honey 500g",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/lychee-flower-honey-500g.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 1300,
+   "old": 1400,
+   "top": false,
+   "label": "",
+   "name": "Lychee Flower Honey 1kg",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/lychee-flower-honey-1kg.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 1000,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Mixed Flower Honey with Comb 500g",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/mixed-flower-honey-with-comb-500g.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 768,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Sundarban Honey Sticks 15g x 24 (Box)",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/sundarban-honey-sticks-15g-x-24-box.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 432,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Lychee Flower Honey Sticks 15g x 24 (Box)",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/lychee-flower-honey-sticks-15g-x-24-box.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 432,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Sundarban Honey Sticks 8g x 24 (Box)",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/sundarban-honey-sticks-8g-x-24-box.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 1250,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Wild Honey 500g",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/organic-wild-honey-500g.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 2200,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Ajwa Dates 1kg",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/ajwa-dates-1kg.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 2500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Ajwa Dates Large 1kg",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/ajwa-dates-large-1kg.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 1300,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Safawi Dates A Grade 1kg",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/safawi-dates-a-grade-1kg.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 1100,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Ajwa Dates 500g",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/ajwa-dates-500g.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 2200,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Medjool Dates Large 1kg",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/medjool-dates-large-1kg.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 700,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Safawi Dates A Grade 500g",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/safawi-dates-a-grade-500g.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 1250,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Ajwa Dates Large 500g",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/ajwa-dates-large-500g.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Sukkari Dates Mixed Size 1kg",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/sukkari-dates-mixed-size-1kg.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 4500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Sukkari Dates Mixed Size 3kg",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/sukkari-dates-mixed-size-3kg.webp"
+  },
+  {
+   "cat": "dates",
+   "price": 750,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Sukkari Dates Mixed Size 500g",
+   "brand": "harvest-dates",
+   "img": "uploads/demo-shop/products/sukkari-dates-mixed-size-500g.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 1890,
+   "old": 1990,
+   "top": true,
+   "label": "Best Selling",
+   "name": "Gawa Ghee 1kg",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/gawa-ghee-1kg.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 1700,
+   "old": 1800,
+   "top": true,
+   "label": "Best Selling",
+   "name": "Deshi Mustard Oil 5 Litre",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/deshi-mustard-oil-5-litre.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "Offered Items",
+   "name": "Kala Bhuna Masala 500g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/kala-bhuna-masala-500g.webp"
+  },
+  {
+   "cat": "flours-lentils",
+   "price": 300,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Mashkalai Dal 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/mashkalai-dal-1kg.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 880,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Cumin (Jira) Powder 500g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/cumin-jira-powder-500g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 750,
+   "old": null,
+   "top": false,
+   "label": "Offered Items",
+   "name": "Kala Bhuna Masala 250g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/kala-bhuna-masala-250g.webp"
+  },
+  {
+   "cat": "flours-lentils",
+   "price": 170,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Masoor Dal 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/masoor-dal-1kg.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 1600,
+   "old": 1700,
+   "top": false,
+   "label": "",
+   "name": "Shahi Masala Combo",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/shahi-masala-combo.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 675,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Lal Chal (Red Rice) 5kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/lal-chal-red-rice-5kg.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 30,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Panch Foron 50g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/panch-foron-50g.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 600,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Ashwagandha Powder 100g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-ashwagandha-powder-100g.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 1260,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Extra Virgin Coconut Oil 500ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-extra-virgin-coconut-oil-500ml.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 2700,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Extra Virgin Olive Oil 1 Litre",
+   "brand": "harvest-organics",
+   "img": "uploads/demo-shop/products/organic-extra-virgin-olive-oil-1-litre.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 350,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Coconut Milk 400ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-coconut-milk-400ml.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 1065,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Coconut Vinegar 500ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-coconut-vinegar-500ml.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 650,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Coconut Sugar 200g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-coconut-sugar-200g.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 520,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Apple Cider Vinegar 250ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-apple-cider-vinegar-250ml.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 900,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Apple Cider Vinegar 480ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-apple-cider-vinegar-480ml.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 1395,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Apple Cider Vinegar 1 Litre",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-apple-cider-vinegar-1-litre.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 2000,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Cashew Nuts Medium 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/cashew-nuts-medium-1kg.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 1600,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Almonds 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/almonds-1kg.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 1400,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Extra Virgin Olive Oil 500ml",
+   "brand": "harvest-organics",
+   "img": "uploads/demo-shop/products/organic-extra-virgin-olive-oil-500ml.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 850,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Virgin Coconut Oil 500ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/virgin-coconut-oil-500ml.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 2500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Black Seed Oil 1 Litre",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/black-seed-oil-1-litre.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 4650,
+   "old": null,
+   "top": false,
+   "label": "New Arrival",
+   "name": "MCT Oil 490ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/mct-oil-490ml.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 1700,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Virgin Coconut Oil 1 Litre",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/virgin-coconut-oil-1-litre.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 950,
+   "old": 1000,
+   "top": false,
+   "label": "",
+   "name": "Gawa Ghee 500g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/gawa-ghee-500g.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 400,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Gawa Ghee 200g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/gawa-ghee-200g.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 720,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Deshi Mustard Oil 2 Litre",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/deshi-mustard-oil-2-litre.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 1250,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Black Seed Oil 500ml",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/black-seed-oil-500ml.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 2080,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Extra Virgin Coconut Oil 1 Litre",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/organic-extra-virgin-coconut-oil-1-litre.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 360,
+   "old": 380,
+   "top": false,
+   "label": "",
+   "name": "Deshi Mustard Oil 1 Litre",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/deshi-mustard-oil-1-litre.webp"
+  },
+  {
+   "cat": "oil-ghee",
+   "price": 500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Gawa Ghee 250g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/gawa-ghee-250g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "Offered Items",
+   "name": "Shahi Masala 500g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/shahi-masala-500g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 700,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Black Cardamom 200g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/black-cardamom-200g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 700,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "White Pepper 200g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/white-pepper-200g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 300,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Shahi Masala 100g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/shahi-masala-100g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 400,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Cinnamon 200g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/cinnamon-200g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 160,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Chaat Masala 100g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/chaat-masala-100g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 165,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Turmeric (Holud) Powder 250g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/turmeric-holud-powder-250g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 750,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Green Cardamom 100g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/green-cardamom-100g.webp"
+  },
+  {
+   "cat": "spices",
+   "price": 80,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Fish Curry Masala 100g",
+   "brand": "harvest-kitchen",
+   "img": "uploads/demo-shop/products/fish-curry-masala-100g.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Walnuts 250g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/walnuts-250g.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 1800,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Walnuts 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/walnuts-1kg.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 1350,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Pistachios 250g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/pistachios-250g.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 430,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Almonds 250g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/almonds-250g.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 1000,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Cashew Nuts Medium 500g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/cashew-nuts-medium-500g.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 800,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Almonds 500g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/almonds-500g.webp"
+  },
+  {
+   "cat": "nuts-seeds",
+   "price": 1000,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Black Cumin (Kalojira) 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/black-cumin-kalojira-1kg.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 490,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Instant Coffee Gold 45g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/instant-coffee-gold-45g.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 350,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Instant Coffee Classic 45g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/instant-coffee-classic-45g.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 1400,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Longjing Green Tea 100g",
+   "brand": "harvest-organics",
+   "img": "uploads/demo-shop/products/organic-longjing-green-tea-100g.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Matcha Green Tea 100g",
+   "brand": "harvest-organics",
+   "img": "uploads/demo-shop/products/organic-matcha-green-tea-100g.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 300,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Premium Black Tea 500g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/premium-black-tea-500g.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 600,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Premium Black Tea 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/premium-black-tea-1kg.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 850,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Instant Coffee Gold 90g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/instant-coffee-gold-90g.webp"
+  },
+  {
+   "cat": "beverage",
+   "price": 675,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Instant Coffee Classic 90g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/instant-coffee-classic-90g.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 1000,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Black Rice 1kg",
+   "brand": "harvest-organics",
+   "img": "uploads/demo-shop/products/black-rice-1kg.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Organic Tri-colour Quinoa 1kg",
+   "brand": "harvest-organics",
+   "img": "uploads/demo-shop/products/organic-tri-colour-quinoa-1kg.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 135,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Lal Chal (Red Rice) 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/lal-chal-red-rice-1kg.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 230,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Chinigura Aromatic Rice 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/chinigura-aromatic-rice-1kg.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 1350,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Lal Chal (Red Rice) 10kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/lal-chal-red-rice-10kg.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 175,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Rataboro Rice 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/rataboro-rice-1kg.webp"
+  },
+  {
+   "cat": "rice",
+   "price": 595,
+   "old": null,
+   "top": false,
+   "label": "New Arrival",
+   "name": "Extra Long Basmati Rice 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/extra-long-basmati-rice-1kg.webp"
+  },
+  {
+   "cat": "flours-lentils",
+   "price": 200,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Rice Flour (Chaler Gura) 2kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/rice-flour-chaler-gura-2kg.webp"
+  },
+  {
+   "cat": "flours-lentils",
+   "price": 200,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Laal Atta 2kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/laal-atta-2kg.webp"
+  },
+  {
+   "cat": "flours-lentils",
+   "price": 750,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Lachcha Semai 500g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/lachcha-semai-500g.webp"
+  },
+  {
+   "cat": "flours-lentils",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "Best Selling",
+   "name": "Lachcha Semai 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/lachcha-semai-1kg.webp"
+  },
+  {
+   "cat": "flours-lentils",
+   "price": 380,
+   "old": null,
+   "top": false,
+   "label": "New Arrival",
+   "name": "Kabuli Chola 1kg",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/kabuli-chola-1kg.webp"
+  },
+  {
+   "cat": "functional-food",
+   "price": 900,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Moringa Powder 500g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/moringa-powder-500g.webp"
+  },
+  {
+   "cat": "functional-food",
+   "price": 1150,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Vegetable Spread 400g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/vegetable-spread-400g.webp"
+  },
+  {
+   "cat": "functional-food",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Herbal Digestive Capsules (30)",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/herbal-digestive-capsules-30.webp"
+  },
+  {
+   "cat": "functional-food",
+   "price": 1500,
+   "old": null,
+   "top": false,
+   "label": "New Arrival",
+   "name": "Black Garlic 500g",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/black-garlic-500g.webp"
+  },
+  {
+   "cat": "organic",
+   "price": 820,
+   "old": null,
+   "top": false,
+   "label": "",
+   "name": "Raw Unfiltered Apple Cider Vinegar 473ml",
+   "brand": "desh-harvest",
+   "img": "uploads/demo-shop/products/raw-unfiltered-apple-cider-vinegar-473ml.webp"
+  },
+  {
+   "cat": "honey",
+   "price": 1600,
+   "old": null,
+   "top": true,
+   "label": "",
+   "name": "Black Seed Honey 1kg",
+   "brand": "harvest-honey",
+   "img": "uploads/demo-shop/products/black-seed-honey-1kg.webp"
+  }
+ ]
+}

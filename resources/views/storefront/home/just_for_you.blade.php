@@ -10,7 +10,7 @@
         </div>
       @endforeach
     </div>
-    {{-- "Load more", as on ghorerbazar.com: adds the next products right here (opens the shop if scripts are off) --}}
+    {{-- "Load more": adds the next products right here (opens the shop if scripts are off) --}}
     <div class="mt-5 sm:mt-6 flex justify-center">
       <a href="{{ route('shop') }}" class="gb-load-more" data-jfy-more data-url="{{ route('home.load-more', ['section' => 'just_for_you']) }}">Load more</a>
     </div>
