@@ -6,7 +6,7 @@
 # (Hostinger cron commands are limited to 255 characters, hence the short arguments.)
 #
 # It writes .env (when missing) with a random APP_KEY and a random admin password (ADMIN_PASSWORD in .env),
-# installs PHP packages, migrates, seeds the Ghorer Bazar catalogue and builds the caches.
+# installs PHP packages, migrates, seeds the Desh Harvest demo catalogue and builds the caches.
 # Progress goes to storage/logs/setup.log.
 set -u
 SETUP_DB_NAME="${1:-}"; SETUP_DB_USER="${1:-}"; SETUP_DB_PASSWORD="${2:-}"; SETUP_APP_URL="${3:-}"; SETUP_ADMIN_EMAIL="${4:-}"
@@ -29,7 +29,7 @@ if [ ! -f .env ]; then
     HOST="$(echo "$SETUP_APP_URL" | sed -E 's#^https?://##; s#/.*$##')"
     umask 077
     cat > .env <<ENV
-APP_NAME="Ghorer Bazar"
+APP_NAME="Desh Harvest"
 APP_ENV=production
 APP_KEY=$APP_KEY
 APP_DEBUG=false
@@ -109,7 +109,7 @@ step "${COMPOSER[@]}" install --no-dev --optimize-autoloader --no-interaction --
 rm -f bootstrap/cache/packages.php bootstrap/cache/services.php
 step "$PHP" artisan package:discover --ansi
 step "$PHP" artisan migrate --force --seed
-step "$PHP" artisan db:seed --class=GhorerbazarSeeder --force
+step "$PHP" artisan db:seed --class=DemoShopSeeder --force
 # artisan storage:link needs exec(), which is blocked on Hostinger, so fall back to ln
 "$PHP" artisan storage:link 2>/dev/null || ln -sfn "$APP/storage/app/public" "$APP/public/storage"
 step "$PHP" artisan optimize:clear

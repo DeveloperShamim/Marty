@@ -7,13 +7,13 @@ use App\Models\ProductImage;
 use Illuminate\Console\Command;
 
 /**
- * Sets the main photo of products from database/data/ghorerbazar-photos.json ({"Product name": "uploads/..."}),
+ * Sets the main photo of products from a JSON file ({"Product name": "uploads/..."}),
  * using pictures stored on this server. Only the main picture changes: names, prices and stock stay.
  * Safe to run again. Finally lists the products whose main picture is still a remote (http) link.
  */
 class ApplyProductPhotos extends Command
 {
-    protected $signature = 'ghorer:apply-photos {--file=database/data/ghorerbazar-photos.json}';
+    protected $signature = 'shop:apply-photos {--file=database/data/product-photos.json}';
 
     protected $description = 'Set products\' main photos from a name => local path list';
 

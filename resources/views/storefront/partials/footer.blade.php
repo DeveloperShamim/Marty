@@ -37,7 +37,7 @@
   $headClass = 'text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45 mb-3';
 @endphp
 
-{{-- Footer, as on ghorerbazar.com: white panel. Logo, a line about the shop, address, phone, email, social icons on the
+{{-- Footer: white panel. Logo, a line about the shop, address, phone, email, social icons on the
      left; Information, Shop By, Support and Consumer Policy links on the right; copyright and "Pay With" in the bottom bar. --}}
 @php
   $footerPages = \App\Models\Page::inFooter()->get(['title', 'slug']);
