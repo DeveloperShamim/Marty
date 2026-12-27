@@ -24,6 +24,8 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
+        $this->ensureDemoAdmin($credentials);
+
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $user = Auth::user();
 
@@ -45,6 +47,39 @@ class AuthController extends Controller
         }
 
         return back()->withErrors(['email' => 'These credentials do not match our records.'])->onlyInput('email');
+    }
+
+    /**
+     * While testing mode is on, the login page shows a demo admin login.
+     * Create that account if it is missing, so the details shown always work.
+     */
+    private function ensureDemoAdmin(array $credentials): void
+    {
+        if (! testing_mode()) {
+            return;
+        }
+
+        $email = (string) config('app.testing_admin_email');
+        $password = (string) config('app.testing_admin_password');
+
+        if ($email === '' || $password === ''
+            || strcasecmp((string) $credentials['email'], $email) !== 0
+            || ! hash_equals($password, (string) $credentials['password'])) {
+            return;
+        }
+
+        if (\App\Models\User::where('email', $email)->exists()) {
+            return;
+        }
+
+        (new \App\Models\User)->forceFill([
+            'name'              => 'Demo Admin',
+            'email'             => $email,
+            'password'          => \Illuminate\Support\Facades\Hash::make($password),
+            'role'              => 'admin',
+            'is_suspended'      => false,
+            'email_verified_at' => now(),
+        ])->save();
     }
 
     public function logout(Request $request)
